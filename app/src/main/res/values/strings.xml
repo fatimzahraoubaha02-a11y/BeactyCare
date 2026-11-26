@@ -171,4 +171,34 @@
     <string name="ai_reply_shampoo">Essayez notre Shampooing doux (89 DH), adapté à tous types de cheveux.</string>
     <string name="ai_reply_advice">Dites-moi votre type de peau ou de cheveux et je vous recommande un produit.</string>
     <string name="ai_reply_unknown">Je n\'ai pas bien compris. Pouvez-vous reformuler ?</string>
+    <string name="ai_product_cream_card">Crème hydratante|Peau sèche|129</string>
+    <string name="ai_product_shampoo_card">Shampooing doux|Tous types de cheveux|89</string>
+
+    <!-- Catalogue / Produits -->
+    <string name="nav_products">Produits</string>
+    <string name="btn_view_products">Voir les produits</string>
+    <string name="price_dh">%1$d DH</string>
+    <string name="product_shampoo_name">Shampooing doux</string>
+
+    <!-- Type de peau (inscription) -->
+    <string name="skin_type_label">Type de peau</string>
+    <string name="skin_dry">Sèche</string>
+    <string name="skin_oily">Grasse</string>
+    <string name="skin_mixed">Mixte</string>
+    <string name="home_subtitle_skin">Vos essentiels beauté au quotidien — Type de peau : %1$s</string>
+
+    <!-- Quantité produit -->
+    <string name="qty_label">Quantité</string>
+    <string name="qty_decrease">Diminuer la quantité</string>
+    <string name="qty_increase">Augmenter la quantité</string>
+    <string name="qty_minus">−</string>
+    <string name="qty_plus">+</string>
+
+    <!-- Récapitulatif commande -->
+    <string name="order_subtotal">Sous-total</string>
+    <string name="order_shipping">Livraison</string>
+    <string name="order_total_label">Total</string>
+
+    <!-- Cycle de vie (journal) -->
+    <string name="cycle_event">ProductsActivity : %1$s</string>
 </resources>

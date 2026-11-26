@@ -138,9 +138,9 @@ public class AssistantAiActivity extends AppCompatActivity {
         String s = input.toLowerCase(Locale.ROOT);
         if (s.contains("sèche") || s.contains("seche")
                 || s.contains("crème") || s.contains("creme")) {
-            return "Crème hydratante|Peau sèche|129";
+            return getString(R.string.ai_product_cream_card);
         } else if (s.contains("cheveux") || s.contains("shampo")) {
-            return "Shampooing doux|Tous types de cheveux|89";
+            return getString(R.string.ai_product_shampoo_card);
         }
         return null;
     }

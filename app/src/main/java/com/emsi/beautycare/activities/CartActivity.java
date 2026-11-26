@@ -45,14 +45,15 @@ public class CartActivity extends AppCompatActivity {
         ListView listCart = findViewById(R.id.listCart);
 
         // Articles fictifs initiaux
-        addLine("Crème hydratante", 129);
-        addLine("Shampooing doux", 89);
+        addLine(getString(R.string.product_cream_name), 129, 1);
+        addLine(getString(R.string.product_shampoo_name), 89, 1);
 
         // Article éventuellement ajouté depuis ProductDetailsActivity
         String productName = getIntent().getStringExtra("product_name");
         double productPrice = getIntent().getDoubleExtra("product_price", 0);
+        int productQty = getIntent().getIntExtra("product_qty", 1);
         if (productName != null && productPrice > 0) {
-            addLine(productName, productPrice);
+            addLine(productName, productPrice, productQty);
         }
 
         adapter = new ArrayAdapter<>(this,
@@ -91,10 +92,11 @@ public class CartActivity extends AppCompatActivity {
         });
     }
 
-    private void addLine(String name, double price) {
-        cartLines.add(getString(R.string.cart_item_line, name, (int) price));
-        cartPrices.add(price);
-        cartTotal += price;
+    private void addLine(String name, double price, int qty) {
+        int lineTotal = (int) (price * qty);
+        cartLines.add(getString(R.string.cart_item_line, name, lineTotal));
+        cartPrices.add((double) lineTotal);
+        cartTotal += lineTotal;
     }
 
     private void updateTotal() {

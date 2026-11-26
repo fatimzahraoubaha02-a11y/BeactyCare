@@ -29,6 +29,8 @@ public class ProductDetailsActivity extends AppCompatActivity {
     private String deliveryDate;
     private String deliveryTime;
     private double productPrice;
+    private int quantity = 1;
+    private TextView tvQty;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,9 +53,23 @@ public class ProductDetailsActivity extends AppCompatActivity {
 
         ((TextView) findViewById(R.id.tvName)).setText(name);
         ((TextView) findViewById(R.id.tvDesc)).setText(desc);
-        ((TextView) findViewById(R.id.tvPrice)).setText((int) price + " DH");
+        ((TextView) findViewById(R.id.tvPrice)).setText(
+                getString(R.string.price_dh, (int) price));
 
         tvDelivery = findViewById(R.id.tvDelivery);
+        tvQty = findViewById(R.id.tvQty);
+        tvQty.setText(String.valueOf(quantity));
+
+        findViewById(R.id.btnQtyMinus).setOnClickListener(v -> {
+            if (quantity > 1) {
+                quantity--;
+                tvQty.setText(String.valueOf(quantity));
+            }
+        });
+        findViewById(R.id.btnQtyPlus).setOnClickListener(v -> {
+            quantity++;
+            tvQty.setText(String.valueOf(quantity));
+        });
 
         findViewById(R.id.btnPickDate).setOnClickListener(v -> showDatePicker());
         findViewById(R.id.btnPickTime).setOnClickListener(v -> showTimePicker());
@@ -109,6 +125,7 @@ public class ProductDetailsActivity extends AppCompatActivity {
                     Intent intent = new Intent(this, CartActivity.class);
                     intent.putExtra("product_name", name);
                     intent.putExtra("product_price", productPrice);
+                    intent.putExtra("product_qty", quantity);
                     startActivity(intent);
                 })
                 .setNegativeButton(R.string.cancel, null)

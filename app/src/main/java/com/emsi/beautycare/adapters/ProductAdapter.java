@@ -48,7 +48,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
         Product p = list.get(position);
         holder.tvName.setText(p.getName());
         holder.tvDesc.setText(p.getDescription());
-        holder.tvPrice.setText((int) p.getPrice() + " DH");
+        holder.tvPrice.setText(context.getString(R.string.price_dh, (int) p.getPrice()));
 
         holder.itemView.setOnClickListener(v -> openDetails(p));
 

@@ -1,3 +1,13 @@
+/*
+ * Projet : BeautyCare - Application mobile de parapharmacie
+ * Fichier : ExampleInstrumentedTest.java
+ * Description : Test instrumenté exemple du projet BeautyCare
+ * Responsable(s) :
+ * - Malak Bouras
+ * - Hiba El Khatabi
+ * - Oubaha Fatima Zahra
+ */
+
 package com.emsi.beautycare;
 
 import android.content.Context;

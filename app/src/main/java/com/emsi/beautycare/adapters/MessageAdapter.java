@@ -64,7 +64,8 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageH
             if (parts.length == 3) {
                 holder.tvName.setText(parts[0]);
                 holder.tvDesc.setText(parts[1]);
-                holder.tvPrice.setText(parts[2] + " DH");
+                holder.tvPrice.setText(holder.itemView.getContext()
+                        .getString(R.string.price_dh, Integer.parseInt(parts[2])));
                 holder.itemView.setOnClickListener(v -> {
                     Intent i = new Intent(v.getContext(), ProductDetailsActivity.class);
                     i.putExtra("name", parts[0]);

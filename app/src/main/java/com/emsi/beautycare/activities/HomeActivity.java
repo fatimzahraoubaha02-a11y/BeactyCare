@@ -15,6 +15,7 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
@@ -42,6 +43,13 @@ public class HomeActivity extends AppCompatActivity {
             tvGreeting.setText(getString(R.string.home_welcome, who));
         }
 
+        // Type de peau éventuellement transmis par RegisterActivity
+        String skinType = getIntent().getStringExtra("skin_type");
+        if (skinType != null) {
+            TextView tvSubtitle = findViewById(R.id.tvSubtitle);
+            tvSubtitle.setText(getString(R.string.home_subtitle_skin, skinType));
+        }
+
         // Catégories -> écran des catégories
         TextView catFace = findViewById(R.id.catFace);
         TextView catHair = findViewById(R.id.catHair);
@@ -51,6 +59,7 @@ public class HomeActivity extends AppCompatActivity {
         catFace.setOnClickListener(openCategories);
         catHair.setOnClickListener(openCategories);
         catBody.setOnClickListener(openCategories);
+        findViewById(R.id.btnCategories).setOnClickListener(openCategories);
 
         // Assistant IA
         findViewById(R.id.btnAssistantAi).setOnClickListener(v ->
@@ -60,11 +69,24 @@ public class HomeActivity extends AppCompatActivity {
         findViewById(R.id.btnCart).setOnClickListener(v ->
                 startActivity(new Intent(this, CartActivity.class)));
 
+        // Recherche + « Voir les produits » -> catalogue
+        EditText etSearchHome = findViewById(R.id.etSearchHome);
+        findViewById(R.id.btnViewProducts).setOnClickListener(v -> {
+            Intent intent = new Intent(this, ProductsActivity.class);
+            String query = etSearchHome.getText().toString().trim();
+            if (!query.isEmpty()) {
+                intent.putExtra("search", query);
+            }
+            startActivity(intent);
+        });
+
         // Cartes « Populaires » -> détail produit
         openProduct(findViewById(R.id.cardCream),
-                "Crème hydratante", "Peau sèche", 129);
+                getString(R.string.product_cream_name),
+                getString(R.string.product_cream_desc), 129);
         openProduct(findViewById(R.id.cardHair),
-                "Soin cheveux", "Shampooing doux", 89);
+                getString(R.string.product_hair_name),
+                getString(R.string.product_hair_desc), 89);
 
         // Barre du bas
         BottomNavigationView nav = findViewById(R.id.bottomNav);

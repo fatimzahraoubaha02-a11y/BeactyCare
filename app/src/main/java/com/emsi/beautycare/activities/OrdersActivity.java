@@ -48,6 +48,14 @@ public class OrdersActivity extends AppCompatActivity {
             addOrder(newTotal, false);
         }
 
+        // Récapitulatif de commande (données fictives)
+        ((android.widget.TextView) findViewById(R.id.tvSubtotal))
+                .setText(getString(R.string.price_dh, 200));
+        ((android.widget.TextView) findViewById(R.id.tvShipping))
+                .setText(getString(R.string.price_dh, 25));
+        ((android.widget.TextView) findViewById(R.id.tvOrderTotal))
+                .setText(getString(R.string.price_dh, 225));
+
         ListView listOrders = findViewById(R.id.listOrders);
         adapter = new ArrayAdapter<>(this,
                 android.R.layout.simple_list_item_1, orderLines);

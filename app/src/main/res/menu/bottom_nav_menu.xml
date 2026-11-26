@@ -2,7 +2,7 @@
 <!--
  Projet : beautyCare - Application mobile de parapharmacie
  Fichier : bottom_nav_menu.xml
- Description : Menu de la barre de navigation inférieure (Accueil, Favoris, Profil)
+ Description : Menu de la barre de navigation inférieure (Accueil, Produits, Profil)
  Responsable(s) :
  - Oubaha Fatima Zahra
  - Malak Bouras
@@ -16,7 +16,7 @@
     <item
         android:id="@+id/nav_fav"
         android:icon="@android:drawable/btn_star_big_off"
-        android:title="@string/nav_fav" />
+        android:title="@string/nav_products" />
     <item
         android:id="@+id/nav_profile"
         android:icon="@android:drawable/ic_menu_myplaces"

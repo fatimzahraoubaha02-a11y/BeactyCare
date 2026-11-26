@@ -46,8 +46,16 @@ public class ProductsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Log.d(TAG, "ProductsActivity : onCreate()");
+        Log.d(TAG, getString(R.string.cycle_event, "onCreate"));
         setContentView(R.layout.activity_products);
+
+        // ActionBar avec le titre de l'écran
+        androidx.appcompat.widget.Toolbar toolbar =
+                findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle(R.string.title_products);
+        }
 
         // Catégorie éventuellement transmise par CategoriesActivity
         categoryFilter = getIntent().getStringExtra("category");
@@ -72,6 +80,11 @@ public class ProductsActivity extends AppCompatActivity {
         rv.setAdapter(adapter);
 
         etSearch = findViewById(R.id.etSearch);
+        // Texte de recherche éventuellement transmis par HomeActivity
+        String searchExtra = getIntent().getStringExtra("search");
+        if (searchExtra != null && !searchExtra.trim().isEmpty()) {
+            etSearch.setText(searchExtra.trim());
+        }
         etSearch.addTextChangedListener(new android.text.TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
@@ -86,7 +99,7 @@ public class ProductsActivity extends AppCompatActivity {
         });
 
         spSort = findViewById(R.id.spSort);
-        String[] options = {"Trier par...", "Prix croissant", "Prix décroissant", "Nom (A-Z)"};
+        String[] options = getResources().getStringArray(R.array.sort_options);
         spSort.setAdapter(new ArrayAdapter<>(this,
                 android.R.layout.simple_spinner_dropdown_item, options));
 
@@ -150,51 +163,51 @@ public class ProductsActivity extends AppCompatActivity {
         outState.putString(KEY_SEARCH_TEXT, etSearch.getText().toString());
     }
 
+    private void logLifeCycle(String method) {
+        String message = getString(R.string.cycle_event, method);
+        Log.d(TAG, message);
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    }
+
     // Appelée quand l'activité redevient visible après être passée en arrière-plan (ex : retour de l'écran Home)
     @Override
     protected void onRestart() {
         super.onRestart();
-        Log.d(TAG, "ProductsActivity : onRestart()");
-        Toast.makeText(this, "ProductsActivity : onRestart()", Toast.LENGTH_SHORT).show();
+        logLifeCycle("onRestart");
     }
 
     // Appelée quand l'activité redevient visible (après onCreate ou onRestart)
     @Override
     protected void onStart() {
         super.onStart();
-        Log.d(TAG, "ProductsActivity : onStart()");
-        Toast.makeText(this, "ProductsActivity : onStart()", Toast.LENGTH_SHORT).show();
+        logLifeCycle("onStart");
     }
 
     // Appelée quand l'activité passe au premier plan et peut interagir avec l'utilisateur
     @Override
     protected void onResume() {
         super.onResume();
-        Log.d(TAG, "ProductsActivity : onResume()");
-        Toast.makeText(this, "ProductsActivity : onResume()", Toast.LENGTH_SHORT).show();
+        logLifeCycle("onResume");
     }
 
     // Appelée quand l'activité perd le focus (dialog, autre activité partiellement visible)
     @Override
     protected void onPause() {
         super.onPause();
-        Log.d(TAG, "ProductsActivity : onPause()");
-        Toast.makeText(this, "ProductsActivity : onPause()", Toast.LENGTH_SHORT).show();
+        logLifeCycle("onPause");
     }
 
     // Appelée quand l'activité n'est plus visible (ex : appui sur Home)
     @Override
     protected void onStop() {
         super.onStop();
-        Log.d(TAG, "ProductsActivity : onStop()");
-        Toast.makeText(this, "ProductsActivity : onStop()", Toast.LENGTH_SHORT).show();
+        logLifeCycle("onStop");
     }
 
     // Appelée quand l'activité est détruite (finish() ou rotation avec recréation)
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        Log.d(TAG, "ProductsActivity : onDestroy()");
-        Toast.makeText(this, "ProductsActivity : onDestroy()", Toast.LENGTH_SHORT).show();
+        logLifeCycle("onDestroy");
     }
 }

@@ -15,6 +15,7 @@ import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import com.emsi.beautycare.R;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -51,11 +52,18 @@ public class ProfileActivity extends AppCompatActivity {
             if (option.equals(getString(R.string.profile_orders))) {
                 startActivity(new Intent(this, OrdersActivity.class));
             } else if (option.equals(getString(R.string.profile_logout))) {
-                Intent intent = new Intent(this, LoginActivity.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
-                        | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(intent);
-                finish();
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.logout_title)
+                        .setMessage(R.string.logout_message)
+                        .setPositiveButton(R.string.yes, (dialog, which) -> {
+                            Intent intent = new Intent(this, LoginActivity.class);
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                                    | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            startActivity(intent);
+                            finish();
+                        })
+                        .setNegativeButton(R.string.no, null)
+                        .show();
             } else {
                 Toast.makeText(this, option, Toast.LENGTH_SHORT).show();
             }
