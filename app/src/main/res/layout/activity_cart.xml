@@ -1,76 +1,206 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!--
- Projet : BeautyCare - Application mobile de parapharmacie
+ Projet : beautyCare - Application mobile de parapharmacie
  Fichier : activity_cart.xml
- Description : Interface graphique de l'écran du panier (liste des articles, total, commander)
+ Description : Interface graphique de l'ecran du panier (liste des articles, total, commande)
  Responsable(s) :
  - Oubaha Fatima Zahra
  - Malak Bouras
  - Hiba El Khatabi
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-     
+    android:background="@color/bc_cream"
     android:orientation="vertical"
-    android:padding="20dp">
+    tools:context=".CartActivity">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:layout_marginTop="-20dp"
-        android:layout_marginStart="-20dp"
-        android:layout_marginEnd="-20dp"
-        android:background="@color/white" />
+        android:layout_height="64dp"
+        android:background="@color/bc_pink">
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_vertical|start"
+            android:layout_marginStart="8dp"
+            android:padding="12dp"
+            android:src="@drawable/ic_back"
+            android:contentDescription="Retour" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Panier"
+            android:textColor="@color/bc_white"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+    </FrameLayout>
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/cart_hint"
-        android:textColor="@color/bc_gray"
-        android:textSize="13sp" />
-
-    <ListView
-        android:id="@+id/listCart"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCart"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
-        android:layout_weight="1" />
-
-    <TextView
-        android:id="@+id/tvTotal"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-         
-        android:textSize="18sp"
-        android:textStyle="bold" />
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="20dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="16dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:itemCount="2"
+        tools:listitem="@layout/item_cart"
+        xmlns:app="http://schemas.android.com/apk/res-auto" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:orientation="horizontal">
-
-        <com.google.android.material.button.MaterialButton
+        android:background="@drawable/bg_bottom_bar"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView
+                style="@style/BC.Caption"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Sous-total" />
+            <TextView
+                android:id="@+id/tvSubtotal"
+                style="@style/BC.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="258 DH" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+            <TextView
+                style="@style/BC.Caption"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Livraison" />
+            <TextView
+                android:id="@+id/tvShipping"
+                style="@style/BC.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="30 DH" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                style="@style/BC.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Total" />
+            <TextView
+                android:id="@+id/tvTotal"
+                style="@style/BC.Price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="288 DH"
+                android:textSize="22sp" />
+        </LinearLayout>
+        <Button
             android:id="@+id/btnCheckout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:layout_weight="1"
-            android:backgroundTint="@color/bc_primary"
-            android:text="@string/btn_checkout"
-            android:textColor="@color/white" />
+            style="@style/BC.Button"
+            android:layout_marginTop="16dp"
+            android:text="Commander" />
+    </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnClearCart"
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_bottom_bar"
+        android:orientation="horizontal">
+        <LinearLayout
+            android:id="@+id/nav_home"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:backgroundTint="@color/bc_gray"
-            android:text="@string/btn_clear_cart"
-            android:textColor="@color/white" />
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:selected="false">
+            <View
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:background="@drawable/bg_nav_dot"
+                android:duplicateParentState="true" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:duplicateParentState="true"
+                android:text="Accueil"
+                android:textColor="@color/nav_text"
+                android:textSize="14sp"
+                android:textStyle="normal" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/nav_fav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:selected="false">
+            <View
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:background="@drawable/bg_nav_dot"
+                android:duplicateParentState="true" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:duplicateParentState="true"
+                android:text="Favoris"
+                android:textColor="@color/nav_text"
+                android:textSize="14sp"
+                android:textStyle="normal" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/nav_profile"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:selected="false">
+            <View
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:background="@drawable/bg_nav_dot"
+                android:duplicateParentState="true" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:duplicateParentState="true"
+                android:text="Profil"
+                android:textColor="@color/nav_text"
+                android:textSize="14sp"
+                android:textStyle="normal" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : beautyCare - Application mobile de parapharmacie
+ Fichier : dot_typing.xml
+ Description : Petit point rose arrondi pour l'indicateur de typing de l'assistant
+ Responsable(s) :
+ - Oubaha Fatima Zahra
+ - Malak Bouras
+ - Hiba El Khatabi
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/bc_primary" />
+    <size android:width="8dp" android:height="8dp" />
+</shape>

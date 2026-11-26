@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : beautyCare - Application mobile de parapharmacie
+ Fichier : item_category.xml
+ Description : Élément de liste d'une catégorie de produits
+ Responsable(s) :
+ - Oubaha Fatima Zahra
+ - Malak Bouras
+ - Hiba El Khatabi
+-->
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    android:background="@drawable/bg_card"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <ImageView
+        android:id="@+id/ivCategory"
+        android:layout_width="match_parent"
+        android:layout_height="110dp"
+        android:background="@drawable/bg_image_placeholder"
+        android:scaleType="centerCrop"
+        android:contentDescription="Catégorie" />
+
+    <TextView
+        android:id="@+id/tvCategory"
+        style="@style/BC.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Visage" />
+
+    <TextView
+        android:id="@+id/tvCount"
+        style="@style/BC.Caption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="24 produits" />
+</LinearLayout>

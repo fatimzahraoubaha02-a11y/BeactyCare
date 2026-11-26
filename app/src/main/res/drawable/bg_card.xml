@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : beautyCare - Application mobile de parapharmacie
+ Fichier : bg_card.xml
+ Description : Arrière-plan des cartes produit avec coins arrondis
+ Responsable(s) :
+ - Oubaha Fatima Zahra
+ - Malak Bouras
+ - Hiba El Khatabi
+-->
+
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/bc_white" />
+    <stroke android:width="1dp" android:color="@color/bc_border" />
+    <corners android:radius="20dp" />
+</shape>

@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Projet : BeautyCare - Application mobile de parapharmacie
  * Fichier : ProfileActivity.java
  * Description : Écran du profil utilisateur : informations personnelles et menu d'options via ListView et ArrayAdapter
@@ -18,40 +18,35 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import com.emsi.beautycare.R;
-import com.google.android.material.appbar.MaterialToolbar;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class ProfileActivity extends AppCompatActivity {
-
-    private final List<String> options = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
 
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        toolbar.setTitle(R.string.title_profile);
-        toolbar.setNavigationOnClickListener(v -> finish());
+        // Menu profil
+        findViewById(R.id.menuOrders).setOnClickListener(v ->
+                startActivity(new Intent(this, OrdersActivity.class)));
 
-        options.addAll(Arrays.asList(
-                getString(R.string.profile_orders),
-                getString(R.string.profile_favorites),
-                getString(R.string.profile_logout)));
+        findViewById(R.id.menuFavorites).setOnClickListener(v ->
+                Toast.makeText(this, getString(R.string.profile_favorites), Toast.LENGTH_SHORT).show());
 
-        ListView listOptions = findViewById(R.id.listOptions);
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_1, options);
-        listOptions.setAdapter(adapter);
+        findViewById(R.id.menuAddresses).setOnClickListener(v ->
+                Toast.makeText(this, "Adresses de livraison", Toast.LENGTH_SHORT).show());
 
-        listOptions.setOnItemClickListener((parent, view, position, id) -> {
-            String option = options.get(position);
-            if (option.equals(getString(R.string.profile_orders))) {
-                startActivity(new Intent(this, OrdersActivity.class));
-            } else if (option.equals(getString(R.string.profile_logout))) {
+        findViewById(R.id.menuAssistant).setOnClickListener(v ->
+                startActivity(new Intent(this, AssistantAiActivity.class)));
+
+        // Bouton panier
+        findViewById(R.id.btnCart).setOnClickListener(v ->
+                startActivity(new Intent(this, CartActivity.class)));
+
+        // Déconnexion
+        findViewById(R.id.btnLogout).setOnClickListener(v ->
                 new AlertDialog.Builder(this)
                         .setTitle(R.string.logout_title)
                         .setMessage(R.string.logout_message)
@@ -63,10 +58,17 @@ public class ProfileActivity extends AppCompatActivity {
                             finish();
                         })
                         .setNegativeButton(R.string.no, null)
-                        .show();
-            } else {
-                Toast.makeText(this, option, Toast.LENGTH_SHORT).show();
-            }
+                        .show());
+
+        // Barre de navigation — 4 onglets (Profil actif)
+        findViewById(R.id.nav_home).setOnClickListener(v -> {
+            startActivity(new Intent(this, HomeActivity.class));
+            finish();
         });
+        findViewById(R.id.nav_fav).setOnClickListener(v -> {
+            startActivity(new Intent(this, ProductsActivity.class));
+            finish();
+        });
+        findViewById(R.id.nav_profile).setOnClickListener(v -> { /* déjà sur cette page */ });
     }
 }

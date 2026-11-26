@@ -1,44 +1,58 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!--
  Projet : beautyCare - Application mobile de parapharmacie
  Fichier : activity_splash.xml
- Description : Interface graphique de l'écran de démarrage (logo et nom de l'application)
+ Description : Interface graphique de l'écran de démarrage (logo, slogan)
  Responsable(s) :
  - Oubaha Fatima Zahra
  - Malak Bouras
  - Hiba El Khatabi
 -->
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-     
+    android:background="@color/bc_purple"
     android:gravity="center"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    tools:context=".SplashActivity">
 
     <TextView
-        android:layout_width="110dp"
-        android:layout_height="110dp"
-        android:background="@drawable/bg_logo"
+        android:layout_width="104dp"
+        android:layout_height="104dp"
+        android:background="@drawable/bg_circle_cream"
         android:gravity="center"
-        android:text="@string/logo_monogram"
-        android:textColor="@android:color/white"
-        android:textSize="40sp"
+        android:text="BC"
+        android:textColor="@color/bc_purple"
+        android:textSize="38sp"
         android:textStyle="bold" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="@string/app_name"
-         
-        android:textSize="30sp"
+        android:layout_marginTop="24dp"
+        android:text="BeautyCare"
+        android:textColor="@color/bc_white"
+        android:textSize="32sp"
         android:textStyle="bold" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:text="@string/splash_tagline"
-        android:textColor="@color/bc_gray"
-        android:textSize="14sp" />
+        android:layout_marginTop="8dp"
+        android:text="Votre beauté, bien accompagnée"
+        android:textColor="@color/bc_chip"
+        android:textSize="16sp" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:orientation="horizontal">
+
+        <View android:layout_width="10dp" android:layout_height="10dp" android:layout_marginEnd="8dp" android:background="@drawable/bg_nav_dot" android:selected="true" />
+        <View android:layout_width="10dp" android:layout_height="10dp" android:layout_marginEnd="8dp" android:background="@drawable/bg_nav_dot" />
+        <View android:layout_width="10dp" android:layout_height="10dp" android:background="@drawable/bg_nav_dot" />
+    </LinearLayout>
 </LinearLayout>

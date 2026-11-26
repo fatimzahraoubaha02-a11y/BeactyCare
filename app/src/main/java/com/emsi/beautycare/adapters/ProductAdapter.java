@@ -15,10 +15,8 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
-import android.widget.PopupMenu;
+import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.emsi.beautycare.R;
@@ -52,26 +50,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
 
         holder.itemView.setOnClickListener(v -> openDetails(p));
 
-        holder.btnMore.setOnClickListener(v -> {
-            PopupMenu popup = new PopupMenu(context, v);
-            popup.getMenuInflater().inflate(R.menu.popup_product_menu, popup.getMenu());
-            popup.setOnMenuItemClickListener(item -> {
-                int id = item.getItemId();
-                if (id == R.id.popup_view_details) {
-                    openDetails(p);
-                } else if (id == R.id.popup_add_fav) {
-                    Toast.makeText(context,
-                            context.getString(R.string.toast_added_fav, p.getName()),
-                            Toast.LENGTH_SHORT).show();
-                } else if (id == R.id.popup_share) {
-                    Toast.makeText(context,
-                            context.getString(R.string.toast_shared, p.getName()),
-                            Toast.LENGTH_SHORT).show();
-                }
-                return true;
-            });
-            popup.show();
-        });
+        holder.btnView.setOnClickListener(v -> openDetails(p));
     }
 
     private void openDetails(Product p) {
@@ -89,14 +68,14 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvName, tvDesc, tvPrice;
-        ImageButton btnMore;
+        Button btnView;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvName = itemView.findViewById(R.id.tvName);
             tvDesc = itemView.findViewById(R.id.tvDesc);
             tvPrice = itemView.findViewById(R.id.tvPrice);
-            btnMore = itemView.findViewById(R.id.btnMore);
+            btnView = itemView.findViewById(R.id.btnView);
         }
     }
 }

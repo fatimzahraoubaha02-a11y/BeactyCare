@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!--
  Projet : beautyCare - Application mobile de parapharmacie
  Fichier : activity_assistant_ai.xml
@@ -9,115 +9,270 @@
  - Hiba El Khatabi
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:tools="http://schemas.android.com/tools"
-  android:layout_width="match_parent" android:layout_height="match_parent"
-  android:orientation="vertical" android:background="@color/bc_background">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bc_background">
 
-  <com.google.android.material.appbar.MaterialToolbar
-    android:id="@+id/toolbar"
-    android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
-    android:background="@color/white"/>
+    <!-- Barre titre BeautyCare (rose) -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/bc_primary"
+        android:gravity="center"
+        android:text="@string/ai_brand"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:elevation="4dp" />
 
-  <TextView android:layout_width="match_parent" android:layout_height="56dp"
-    android:background="@color/bc_primary" android:gravity="center"
-    android:text="@string/ai_brand" android:textColor="@color/white"
-    android:textSize="20sp" android:textStyle="bold"/>
+    <!-- En-tête agent : avatar BC + nom + statut en ligne -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp"
+        android:elevation="2dp">
 
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:background="@color/white" android:gravity="center_vertical"
-    android:orientation="horizontal" android:padding="14dp">
-    <TextView android:layout_width="44dp" android:layout_height="44dp"
-      android:background="@drawable/bg_send" android:gravity="center"
-      android:text="@string/logo_monogram" android:textColor="@color/white" android:textStyle="bold"/>
-    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
-      android:layout_marginStart="12dp" android:orientation="vertical">
-      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="@string/ai_agent_name" android:textColor="@color/bc_primary_dark"
-        android:textSize="17sp" android:textStyle="bold"/>
-      <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:gravity="center_vertical" android:orientation="horizontal">
-        <View android:layout_width="9dp" android:layout_height="9dp"
-          android:background="@drawable/dot_online"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-          android:layout_marginStart="6dp" android:text="@string/ai_status"
-          android:textColor="@color/bc_gray" android:textSize="13sp"/>
-      </LinearLayout>
+        <!-- Avatar circulaire BC -->
+        <TextView
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_send"
+            android:gravity="center"
+            android:text="@string/logo_monogram"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ai_agent_name"
+                android:textColor="@color/bc_primary_dark"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="9dp"
+                    android:layout_height="9dp"
+                    android:background="@drawable/dot_online" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/ai_status"
+                    android:textColor="@color/bc_gray"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
-  </LinearLayout>
 
-  <androidx.recyclerview.widget.RecyclerView
-    android:id="@+id/recyclerMessages"
-    android:layout_width="match_parent" android:layout_height="0dp"
-    android:layout_weight="1" android:clipToPadding="false" android:padding="12dp"
-    tools:listitem="@layout/item_message_bot"/>
+    <!-- Zone de conversation -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerMessages"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:padding="14dp"
+        tools:listitem="@layout/item_message_bot" />
 
-  <HorizontalScrollView android:layout_width="match_parent"
-    android:layout_height="wrap_content" android:scrollbars="none">
-    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
-      android:orientation="horizontal" android:paddingHorizontal="12dp">
-      <TextView android:id="@+id/chipOrder" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:background="@drawable/bg_chip"
-        android:paddingHorizontal="14dp" android:paddingVertical="10dp"
-        android:text="@string/ai_chips_order" android:textColor="@color/bc_primary_dark"
-        android:textStyle="bold"/>
-      <TextView android:id="@+id/chipReturns" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:layout_marginStart="8dp"
-        android:background="@drawable/bg_chip" android:paddingHorizontal="14dp"
-        android:paddingVertical="10dp" android:text="@string/ai_chips_returns"
-        android:textColor="@color/bc_primary_dark" android:textStyle="bold"/>
-      <TextView android:id="@+id/chipAdvice" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:layout_marginStart="8dp"
-        android:background="@drawable/bg_chip" android:paddingHorizontal="14dp"
-        android:paddingVertical="10dp" android:text="@string/ai_chips_advice"
-        android:textColor="@color/bc_primary_dark" android:textStyle="bold"/>
+    <!-- Chips d'actions rapides -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bc_background"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp">
+
+                <TextView
+                    android:id="@+id/chipOrder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="10dp"
+                    android:text="@string/ai_chips_order"
+                    android:textColor="@color/bc_primary_dark"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/chipReturns"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_chip"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="10dp"
+                    android:text="@string/ai_chips_returns"
+                    android:textColor="@color/bc_primary_dark"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/chipAdvice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_chip"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="10dp"
+                    android:text="@string/ai_chips_advice"
+                    android:textColor="@color/bc_primary_dark"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </HorizontalScrollView>
     </LinearLayout>
-  </HorizontalScrollView>
 
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
-    <EditText android:id="@+id/editMessage" android:layout_width="0dp"
-      android:layout_height="50dp" android:layout_weight="1"
-      android:background="@drawable/bg_input" android:hint="@string/ai_hint_message"
-      android:imeOptions="actionSend" android:inputType="textCapSentences"
-      android:maxLines="1" android:paddingHorizontal="20dp"
-      android:textColor="@color/bc_primary_dark" android:textColorHint="@color/bc_gray"
-      android:textSize="15sp"/>
-    <ImageButton android:id="@+id/btnSend" android:layout_width="50dp"
-      android:layout_height="50dp" android:layout_marginStart="10dp"
-      android:background="@drawable/bg_send" android:contentDescription="@string/cd_send"
-      android:src="@drawable/ic_send"/>
-  </LinearLayout>
+    <!-- Zone de saisie -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="10dp"
+        android:elevation="4dp">
 
-  <LinearLayout android:layout_width="match_parent" android:layout_height="64dp"
-    android:background="@color/white" android:gravity="center"
-    android:orientation="horizontal">
+        <EditText
+            android:id="@+id/editMessage"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_input"
+            android:hint="@string/ai_hint_message"
+            android:imeOptions="actionSend"
+            android:inputType="textCapSentences"
+            android:maxLines="1"
+            android:paddingHorizontal="20dp"
+            android:textColor="@color/bc_primary_dark"
+            android:textColorHint="@color/bc_gray"
+            android:textSize="15sp" />
 
-    <TextView android:id="@+id/navHome"
-      android:layout_width="0dp" android:layout_height="wrap_content"
-      android:layout_weight="1" android:gravity="center" android:text="@string/nav_home"
-      android:textColor="@color/bc_gray" android:textSize="12sp"
-      android:drawableTop="@drawable/ic_home"
-      android:drawableTint="@color/bc_gray" android:drawablePadding="4dp"/>
+        <ImageButton
+            android:id="@+id/btnSend"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_send"
+            android:contentDescription="@string/cd_send"
+            android:src="@drawable/ic_send" />
+    </LinearLayout>
 
-    <TextView android:id="@+id/navFav"
-      android:layout_width="0dp" android:layout_height="wrap_content"
-      android:layout_weight="1" android:gravity="center" android:text="@string/nav_fav"
-      android:textColor="@color/bc_gray" android:textSize="12sp"
-      android:drawableTop="@drawable/ic_heart"
-      android:drawableTint="@color/bc_gray" android:drawablePadding="4dp"/>
+    <!-- Barre de navigation -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_bottom_bar"
+        android:orientation="horizontal">
+        <LinearLayout
+            android:id="@+id/nav_home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:selected="false">
+            <View
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:background="@drawable/bg_nav_dot"
+                android:duplicateParentState="true" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:duplicateParentState="true"
+                android:text="Accueil"
+                android:textColor="@color/nav_text"
+                android:textSize="14sp"
+                android:textStyle="normal" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/nav_fav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:selected="false">
+            <View
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:background="@drawable/bg_nav_dot"
+                android:duplicateParentState="true" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:duplicateParentState="true"
+                android:text="Favoris"
+                android:textColor="@color/nav_text"
+                android:textSize="14sp"
+                android:textStyle="normal" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/nav_profile"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:selected="false">
+            <View
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:background="@drawable/bg_nav_dot"
+                android:duplicateParentState="true" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:duplicateParentState="true"
+                android:text="Profil"
+                android:textColor="@color/nav_text"
+                android:textSize="14sp"
+                android:textStyle="normal" />
+        </LinearLayout>
+    </LinearLayout>
 
-    <TextView android:id="@+id/navAssistance"
-      android:layout_width="0dp" android:layout_height="wrap_content"
-      android:layout_weight="1" android:gravity="center" android:text="@string/nav_assistance"
-      android:textColor="@color/bc_primary" android:textSize="12sp" android:textStyle="bold"
-      android:drawableTop="@drawable/ic_chat"
-      android:drawableTint="@color/bc_primary" android:drawablePadding="4dp"/>
-
-    <TextView android:id="@+id/navProfile"
-      android:layout_width="0dp" android:layout_height="wrap_content"
-      android:layout_weight="1" android:gravity="center" android:text="@string/nav_profile"
-      android:textColor="@color/bc_gray" android:textSize="12sp"
-      android:drawableTop="@drawable/ic_person"
-      android:drawableTint="@color/bc_gray" android:drawablePadding="4dp"/>
-  </LinearLayout>
 </LinearLayout>

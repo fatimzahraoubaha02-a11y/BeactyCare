@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : beautyCare - Application mobile de parapharmacie
+ Fichier : arrays.xml
+ Description : Tableaux de ressources (options de tri des produits)
+ Responsable(s) :
+ - Oubaha Fatima Zahra
+ - Malak Bouras
+ - Hiba El Khatabi
+-->
+<resources>
+    <string-array name="sort_options">
+        <item>Par défaut</item>
+        <item>Prix croissant</item>
+        <item>Prix décroissant</item>
+        <item>Par nom (A-Z)</item>
+    </string-array>
+</resources>

@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Projet : beautyCare - Application mobile de parapharmacie
  * Fichier : AssistantAiActivity.java
  * Description : Activité de l'assistant IA : affiche la conversation, envoie les messages, génère les réponses et propose des produits
@@ -25,7 +25,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.emsi.beautycare.R;
 import com.emsi.beautycare.adapters.MessageAdapter;
 import com.emsi.beautycare.models.Message;
-import com.google.android.material.appbar.MaterialToolbar;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -46,10 +45,6 @@ public class AssistantAiActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_assistant_ai);
-
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        toolbar.setTitle(R.string.title_assistant_ai);
 
         recyclerMessages = findViewById(R.id.recyclerMessages);
         editMessage = findViewById(R.id.editMessage);
@@ -94,12 +89,19 @@ public class AssistantAiActivity extends AppCompatActivity {
         setupChip(R.id.chipReturns, getString(R.string.ai_chips_returns));
         setupChip(R.id.chipAdvice, getString(R.string.ai_chips_advice));
 
-        findViewById(R.id.navHome).setOnClickListener(v ->
-                startActivity(new Intent(this, HomeActivity.class)));
-        findViewById(R.id.navFav).setOnClickListener(v ->
-                startActivity(new Intent(this, ProductsActivity.class)));
-        findViewById(R.id.navProfile).setOnClickListener(v ->
-                startActivity(new Intent(this, ProfileActivity.class)));
+        // Barre de navigation
+        findViewById(R.id.nav_home).setOnClickListener(v -> {
+            startActivity(new Intent(this, HomeActivity.class));
+            finish();
+        });
+        findViewById(R.id.nav_fav).setOnClickListener(v -> {
+            startActivity(new Intent(this, ProductsActivity.class));
+            finish();
+        });
+        findViewById(R.id.nav_profile).setOnClickListener(v -> {
+            startActivity(new Intent(this, ProfileActivity.class));
+            finish();
+        });
     }
 
     private void setupChip(int id, String text) {
@@ -115,7 +117,18 @@ public class AssistantAiActivity extends AppCompatActivity {
         adapter.notifyDataSetChanged();
         editMessage.setText("");
         handler.removeCallbacksAndMessages(null);
+
+        // Afficher l'indicateur de typing
+        messages.add(new Message("", Message.TYPE_TYPING));
+        adapter.notifyItemInserted(messages.size() - 1);
+        recyclerMessages.scrollToPosition(messages.size() - 1);
+
         handler.postDelayed(() -> {
+            // Retirer l'indicateur de typing
+            messages.remove(messages.size() - 1);
+            adapter.notifyItemRemoved(messages.size());
+
+            // Ajouter la réponse du bot
             messages.add(new Message(getBotReply(text), Message.TYPE_BOT));
             String product = suggestedProduct(text);
             if (product != null) {

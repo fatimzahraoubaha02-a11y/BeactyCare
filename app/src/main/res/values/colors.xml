@@ -1,11 +1,34 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : beautyCare - Application mobile de parapharmacie
+ Fichier : colors.xml
+ Description : Palette de couleurs de l'application (rose primaire, fond, texte, gris)
+ Responsable(s) :
+ - Oubaha Fatima Zahra
+ - Malak Bouras
+ - Hiba El Khatabi
+-->
 
-    <color name="bc_primary">#E75480</color>
-    <color name="bc_primary_dark">#C2185B</color>
-    <color name="bc_background">#FFF5F8</color>
-    <color name="bc_text">#3A2A30</color>
-    <color name="bc_gray">#8A7A80</color>
+<resources>
+    <color name="bc_cream">#FAF5F0</color>
+    <color name="bc_pink">#C9739A</color>
+    <color name="bc_purple">#37214D</color>
+    <color name="bc_accent">#B84E7F</color>
+    <color name="bc_muted">#6B5F73</color>
+    <color name="bc_chip">#F0E4EE</color>
+    <color name="bc_placeholder">#EFE1EC</color>
+    <color name="bc_border">#EADCE6</color>
+    <color name="bc_dot_off">#BBA9CC</color>
+    <color name="bc_dot_on">#D98CAB</color>
+    <color name="bc_online">#4C9A6A</color>
+    <color name="bc_white">#FFFFFF</color>
+    <!-- Alias pour activity_assistant_ai.xml -->
+    <color name="white">#FFFFFF</color>
+    <color name="bc_background">#FAF5F0</color>
+    <color name="bc_primary">#C9739A</color>
+    <color name="bc_primary_dark">#37214D</color>
+    <color name="bc_gray">#6B5F73</color>
+    <!-- Alias pour item_message_product.xml -->
+    <color name="bc_text">#37214D</color>
+    <color name="bc_price_red">#B84E7F</color>
 </resources>

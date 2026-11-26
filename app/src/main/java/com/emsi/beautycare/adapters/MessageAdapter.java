@@ -1,7 +1,7 @@
 /*
  * Projet : beautyCare - Application mobile de parapharmacie
  * Fichier : MessageAdapter.java
- * Description : Adaptateur RecyclerView qui affiche les messages (bulles de chat et cartes produit cliquables)
+ * Description : Adaptateur RecyclerView qui affiche les messages (bulles de chat, cartes produit cliquables et indicateur de typing)
  * Responsable(s) :
  * - Oubaha Fatima Zahra
  * - Malak Bouras
@@ -46,6 +46,9 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageH
             case Message.TYPE_PRODUCT:
                 layout = R.layout.item_message_product;
                 break;
+            case Message.TYPE_TYPING:
+                layout = R.layout.item_message_typing;
+                break;
             case Message.TYPE_BOT:
             default:
                 layout = R.layout.item_message_bot;
@@ -73,6 +76,13 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageH
                     i.putExtra("price", Double.parseDouble(parts[2]));
                     v.getContext().startActivity(i);
                 });
+                holder.btnView.setOnClickListener(v -> {
+                    Intent i = new Intent(v.getContext(), ProductDetailsActivity.class);
+                    i.putExtra("name", parts[0]);
+                    i.putExtra("description", parts[1]);
+                    i.putExtra("price", Double.parseDouble(parts[2]));
+                    v.getContext().startActivity(i);
+                });
             }
         } else if (holder.txtMessage != null) {
             holder.txtMessage.setText(message.getText());
@@ -87,12 +97,14 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageH
         final TextView tvName;
         final TextView tvDesc;
         final TextView tvPrice;
+        final TextView btnView;
         MessageHolder(@NonNull View itemView) {
             super(itemView);
             txtMessage = itemView.findViewById(R.id.txtMessage);
             tvName = itemView.findViewById(R.id.tvName);
             tvDesc = itemView.findViewById(R.id.tvDesc);
             tvPrice = itemView.findViewById(R.id.tvPrice);
+            btnView = itemView.findViewById(R.id.btnView);
         }
     }
 }

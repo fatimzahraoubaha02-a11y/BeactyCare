@@ -12,12 +12,12 @@ package com.emsi.beautycare.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.emsi.beautycare.R;
-import com.google.android.material.button.MaterialButton;
 
 public class LoginActivity extends AppCompatActivity {
     @Override
@@ -25,10 +25,11 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        EditText etEmail = findViewById(R.id.etEmail);
+        EditText etEmail    = findViewById(R.id.etEmail);
         EditText etPassword = findViewById(R.id.etPassword);
-        MaterialButton btnLogin = findViewById(R.id.btnLogin);
-        TextView tvRegister = findViewById(R.id.tvRegister);
+        Button   btnLogin   = findViewById(R.id.btnLogin);
+        // le layout utilise tvGoRegister
+        TextView tvRegister = findViewById(R.id.tvGoRegister);
 
         btnLogin.setOnClickListener(v -> {
             if (etEmail.getText().toString().trim().isEmpty()

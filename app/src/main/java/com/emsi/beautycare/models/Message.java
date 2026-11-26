@@ -1,7 +1,7 @@
 /*
  * Projet : beautyCare - Application mobile de parapharmacie
  * Fichier : Message.java
- * Description : Modèle d'un message de conversation (utilisateur, assistant ou fiche produit)
+ * Description : Modèle d'un message de conversation (utilisateur, assistant, fiche produit ou indicateur de typing)
  * Responsable(s) :
  * - Oubaha Fatima Zahra
  * - Malak Bouras
@@ -14,6 +14,7 @@ public class Message {
     public static final int TYPE_USER = 0;
     public static final int TYPE_BOT = 1;
     public static final int TYPE_PRODUCT = 3;
+    public static final int TYPE_TYPING = 4;
 
     private final String text;
     private final int type;

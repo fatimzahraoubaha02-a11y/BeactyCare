@@ -1,15 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!--
  Projet : beautyCare - Application mobile de parapharmacie
  Fichier : bg_chip.xml
- Description : Forme arrondie lilas utilisée comme arrière-plan des puces de suggestions du assistant IA
+ Description : Forme des chips de suggestion (état inactif)
  Responsable(s) :
  - Oubaha Fatima Zahra
  - Malak Bouras
  - Hiba El Khatabi
 -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <solid android:color="@color/bc_background" />
-    <corners android:radius="18dp" />
+
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/bc_chip" />
+
+    <corners android:radius="24dp" />
 </shape>

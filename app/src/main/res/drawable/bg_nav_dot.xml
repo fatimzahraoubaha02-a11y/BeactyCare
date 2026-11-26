@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : beautyCare - Application mobile de parapharmacie
+ Fichier : bg_nav_dot.xml
+ Description : Point indicateur de la barre de navigation
+ Responsable(s) :
+ - Oubaha Fatima Zahra
+ - Malak Bouras
+ - Hiba El Khatabi
+-->
+
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape android:shape="oval"><solid android:color="@color/bc_dot_on" /></shape>
+    </item>
+    <item>
+        <shape android:shape="oval"><solid android:color="@color/bc_dot_off" /></shape>
+    </item>
+</selector>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : beautyCare - Application mobile de parapharmacie
+ Fichier : bg_product_thumb.xml
+ Description : Fond arrondi rose pâle pour la miniature produit dans la carte de l'assistant IA
+ Responsable(s) :
+ - Oubaha Fatima Zahra
+ - Malak Bouras
+ - Hiba El Khatabi
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#F5E6EB" />
+    <corners android:radius="10dp" />
+</shape>
