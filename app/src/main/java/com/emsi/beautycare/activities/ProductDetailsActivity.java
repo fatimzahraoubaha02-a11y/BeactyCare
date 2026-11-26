@@ -25,6 +25,10 @@ import java.util.Locale;
 
 public class ProductDetailsActivity extends AppCompatActivity {
 
+    private static final String KEY_QUANTITY = "quantity";
+    private static final String KEY_DELIVERY_DATE = "delivery_date";
+    private static final String KEY_DELIVERY_TIME = "delivery_time";
+
     private TextView tvDelivery;
     private String deliveryDate;
     private String deliveryTime;
@@ -58,6 +62,12 @@ public class ProductDetailsActivity extends AppCompatActivity {
 
         tvDelivery = findViewById(R.id.tvDelivery);
         tvQty = findViewById(R.id.tvQty);
+        if (savedInstanceState != null) {
+            quantity = savedInstanceState.getInt(KEY_QUANTITY, 1);
+            deliveryDate = savedInstanceState.getString(KEY_DELIVERY_DATE);
+            deliveryTime = savedInstanceState.getString(KEY_DELIVERY_TIME);
+            updateDeliveryText();
+        }
         tvQty.setText(String.valueOf(quantity));
 
         findViewById(R.id.btnQtyMinus).setOnClickListener(v -> {
@@ -130,5 +140,13 @@ public class ProductDetailsActivity extends AppCompatActivity {
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(KEY_QUANTITY, quantity);
+        outState.putString(KEY_DELIVERY_DATE, deliveryDate);
+        outState.putString(KEY_DELIVERY_TIME, deliveryTime);
     }
 }

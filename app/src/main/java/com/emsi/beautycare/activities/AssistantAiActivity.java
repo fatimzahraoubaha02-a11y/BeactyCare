@@ -10,6 +10,7 @@
 
 package com.emsi.beautycare.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -93,15 +94,12 @@ public class AssistantAiActivity extends AppCompatActivity {
         setupChip(R.id.chipReturns, getString(R.string.ai_chips_returns));
         setupChip(R.id.chipAdvice, getString(R.string.ai_chips_advice));
 
-        findViewById(R.id.navHome).setOnClickListener(v -> {
-            // startActivity(new Intent(this, HomeActivity.class));
-        });
-        findViewById(R.id.navFav).setOnClickListener(v -> {
-            // startActivity(new Intent(this, ProductsActivity.class));
-        });
-        findViewById(R.id.navProfile).setOnClickListener(v -> {
-            // startActivity(new Intent(this, ProfileActivity.class));
-        });
+        findViewById(R.id.navHome).setOnClickListener(v ->
+                startActivity(new Intent(this, HomeActivity.class)));
+        findViewById(R.id.navFav).setOnClickListener(v ->
+                startActivity(new Intent(this, ProductsActivity.class)));
+        findViewById(R.id.navProfile).setOnClickListener(v ->
+                startActivity(new Intent(this, ProfileActivity.class)));
     }
 
     private void setupChip(int id, String text) {
@@ -116,6 +114,7 @@ public class AssistantAiActivity extends AppCompatActivity {
         messages.add(new Message(text, Message.TYPE_USER));
         adapter.notifyDataSetChanged();
         editMessage.setText("");
+        handler.removeCallbacksAndMessages(null);
         handler.postDelayed(() -> {
             messages.add(new Message(getBotReply(text), Message.TYPE_BOT));
             String product = suggestedProduct(text);

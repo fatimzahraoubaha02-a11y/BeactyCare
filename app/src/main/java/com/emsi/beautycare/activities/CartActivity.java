@@ -79,6 +79,11 @@ public class CartActivity extends AppCompatActivity {
             Intent intent = new Intent(this, OrdersActivity.class);
             intent.putExtra("order_total", cartTotal);
             startActivity(intent);
+            cartLines.clear();
+            cartPrices.clear();
+            cartTotal = 0;
+            adapter.notifyDataSetChanged();
+            updateTotal();
             Toast.makeText(this, R.string.toast_order_placed, Toast.LENGTH_SHORT).show();
         });
 

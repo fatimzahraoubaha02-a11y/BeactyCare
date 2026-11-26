@@ -84,7 +84,7 @@
       android:textSize="15sp"/>
     <ImageButton android:id="@+id/btnSend" android:layout_width="50dp"
       android:layout_height="50dp" android:layout_marginStart="10dp"
-      android:background="@drawable/bg_send" android:contentDescription="Envoyer"
+      android:background="@drawable/bg_send" android:contentDescription="@string/cd_send"
       android:src="@drawable/ic_send"/>
   </LinearLayout>
 
