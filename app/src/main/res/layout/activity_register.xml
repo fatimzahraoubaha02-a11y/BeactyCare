@@ -2,7 +2,7 @@
 <!--
  Projet : beautyCare - Application mobile de parapharmacie
  Fichier : activity_register.xml
- Description : Interface graphique de l'écran d'inscription (nom, e-mail, mot de passe et confirmation)
+ Description : Interface graphique de l'écran d'inscription
  Responsable(s) :
  - Oubaha Fatima Zahra
  - Malak Bouras
@@ -11,7 +11,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-     
+    android:background="@color/bc_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -27,7 +27,7 @@
             android:layout_marginTop="40dp"
             android:background="@drawable/bg_logo"
             android:gravity="center"
-            android:text="@string/logo_monogram"
+            android:text="BC"
             android:textColor="@android:color/white"
             android:textSize="28sp"
             android:textStyle="bold" />
@@ -36,8 +36,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="@string/welcome_register"
-             
+            android:text="Créer un compte"
+            android:textColor="@color/bc_text"
             android:textSize="26sp"
             android:textStyle="bold" />
 
@@ -47,7 +47,7 @@
             android:layout_height="52dp"
             android:layout_marginTop="28dp"
             android:background="@android:color/white"
-            android:hint="@string/hint_name"
+            android:hint="Nom complet"
             android:inputType="textPersonName"
             android:paddingStart="16dp"
             android:paddingEnd="16dp" />
@@ -58,7 +58,7 @@
             android:layout_height="52dp"
             android:layout_marginTop="14dp"
             android:background="@android:color/white"
-            android:hint="@string/hint_email"
+            android:hint="Adresse e-mail"
             android:inputType="textEmailAddress"
             android:paddingStart="16dp"
             android:paddingEnd="16dp" />
@@ -69,7 +69,7 @@
             android:layout_height="52dp"
             android:layout_marginTop="14dp"
             android:background="@android:color/white"
-            android:hint="@string/hint_password"
+            android:hint="Mot de passe"
             android:inputType="textPassword"
             android:paddingStart="16dp"
             android:paddingEnd="16dp" />
@@ -80,46 +80,10 @@
             android:layout_height="52dp"
             android:layout_marginTop="14dp"
             android:background="@android:color/white"
-            android:hint="@string/hint_confirm_password"
+            android:hint="Confirmer le mot de passe"
             android:inputType="textPassword"
             android:paddingStart="16dp"
             android:paddingEnd="16dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/skin_type_label"
-             
-            android:textStyle="bold" />
-
-        <RadioGroup
-            android:id="@+id/rgSkinType"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:orientation="horizontal">
-
-            <RadioButton
-                android:id="@+id/rbSkinDry"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
-                android:text="@string/skin_dry" />
-
-            <RadioButton
-                android:id="@+id/rbSkinOily"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
-                android:text="@string/skin_oily" />
-
-            <RadioButton
-                android:id="@+id/rbSkinMixed"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/skin_mixed" />
-        </RadioGroup>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRegister"
@@ -127,7 +91,7 @@
             android:layout_height="56dp"
             android:layout_marginTop="24dp"
             android:backgroundTint="@color/bc_primary"
-            android:text="@string/btn_register"
+            android:text="S'inscrire"
             android:textColor="@android:color/white" />
 
         <TextView
@@ -136,8 +100,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:padding="8dp"
-            android:text="@string/link_login"
-             
+            android:text="Déjà un compte ? Se connecter"
+            android:textColor="@color/bc_primary_dark"
             android:textStyle="bold" />
     </LinearLayout>
 </ScrollView>
