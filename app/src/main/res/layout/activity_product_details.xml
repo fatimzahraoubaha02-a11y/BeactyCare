@@ -11,19 +11,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-     
+    android:background="@color/bc_background"
     android:gravity="center_horizontal"
     android:orientation="vertical"
     android:padding="24dp">
-
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:layout_marginTop="-24dp"
-        android:layout_marginStart="-24dp"
-        android:layout_marginEnd="-24dp"
-        android:background="@color/white" />
 
     <ImageView
         android:id="@+id/ivProduct"
@@ -38,7 +29,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-         
+        android:textColor="@color/bc_text"
         android:textSize="24sp"
         android:textStyle="bold" />
 
@@ -55,95 +46,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-         
+        android:textColor="@color/bc_primary_dark"
         android:textSize="22sp"
         android:textStyle="bold" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="@string/delivery_label"
-         
-        android:textSize="16sp"
-        android:textStyle="bold" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:orientation="horizontal">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnPickDate"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:layout_weight="1"
-            android:backgroundTint="@color/bc_primary"
-            android:text="@string/pick_date"
-            android:textColor="@android:color/white" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnPickTime"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:backgroundTint="@color/bc_primary"
-            android:text="@string/pick_time"
-            android:textColor="@android:color/white" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/tvDelivery"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-         
-        android:textSize="14sp"
-        android:textStyle="bold" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/qty_label"
-             
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnQtyMinus"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:backgroundTint="@color/bc_gray"
-            android:text="@string/qty_minus"
-            android:textColor="@color/white" />
-
-        <TextView
-            android:id="@+id/tvQty"
-            android:layout_width="48dp"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-             
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnQtyPlus"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:backgroundTint="@color/bc_primary"
-            android:text="@string/qty_plus"
-            android:textColor="@color/white" />
-    </LinearLayout>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAddCart"
@@ -151,7 +56,7 @@
         android:layout_height="56dp"
         android:layout_marginTop="32dp"
         android:backgroundTint="@color/bc_primary"
-        android:text="@string/btn_add_cart"
+        android:text="Ajouter au panier"
         android:textColor="@android:color/white" />
 
     <com.google.android.material.button.MaterialButton
@@ -160,6 +65,6 @@
         android:layout_height="56dp"
         android:layout_marginTop="12dp"
         android:backgroundTint="@color/bc_gray"
-        android:text="@string/btn_back"
+        android:text="Retour"
         android:textColor="@android:color/white" />
 </LinearLayout>
