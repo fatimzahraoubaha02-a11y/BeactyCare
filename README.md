@@ -5,39 +5,39 @@ BeautyCare est une application mobile Android de parapharmacie qui permet aux ut
 
 ## Fonctionnalités
 
-### 🏠 Écran d'Accueil
+###  Écran d'Accueil
 - Message de bienvenue personnalisé
 - Catégories de produits (Visage, Cheveux, Corps)
 - Produits populaires
 - Recherche rapide
 - Accès au panier et à l'assistant IA
 
-### 🛍️ Catalogue Produits
+###  Catalogue Produits
 - Affichage de tous les produits avec images
 - Filtrage par catégorie
 - Tri par prix et nom
 - Recherche textuelle
 - Détail de chaque produit
 
-### 🤖 Assistant IA
+###  Assistant IA
 - Chat conversationnel
 - Conseils personnalisés selon le type de peau
 - Recommandations de produits
 - Suivi des commandes
 - Informations sur les retours
 
-### 🛒 Panier
+###  Panier
 - Ajout/suppression de produits
 - Calcul automatique du total
 - Validation des commandes
 - Historique des commandes
 
-### 👤 Profil Utilisateur
+###  Profil Utilisateur
 - Informations personnelles
 - Historique des commandes
 - Paramètres et préférences
 
-### 💳 Navigation
+###  Navigation
 - Barre de navigation inférieure avec 4 onglets :
   - Accueil
   - Favoris/Produits
