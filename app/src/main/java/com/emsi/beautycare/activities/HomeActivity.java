@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Projet : beautyCare - Application mobile de parapharmacie
  * Fichier : HomeActivity.java
  * Description : Ecran d'accueil : categories, produits populaires, assistant IA, navigation

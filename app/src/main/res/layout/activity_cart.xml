@@ -13,7 +13,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bc_cream"
-    android:orientation="vertical"
+    android:orientation="vertical">
     tools:context=".CartActivity">
 
     <FrameLayout
@@ -58,7 +58,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_bottom_bar"
-        android:orientation="vertical"
+        android:orientation="vertical">
         android:padding="20dp">
         <LinearLayout
             android:layout_width="match_parent"
@@ -135,8 +135,7 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical"
-            android:selected="false">
+            android:orientation="vertical">
             <View
                 android:layout_width="12dp"
                 android:layout_height="12dp"
@@ -160,8 +159,7 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical"
-            android:selected="false">
+            android:orientation="vertical">
             <View
                 android:layout_width="12dp"
                 android:layout_height="12dp"
@@ -185,8 +183,7 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical"
-            android:selected="false">
+            android:orientation="vertical">
             <View
                 android:layout_width="12dp"
                 android:layout_height="12dp"

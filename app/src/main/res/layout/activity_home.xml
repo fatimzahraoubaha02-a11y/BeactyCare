@@ -14,7 +14,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bc_cream"
-    android:orientation="vertical"
+    android:orientation="vertical">
     tools:context=".HomeActivity">
 
     <FrameLayout
@@ -51,7 +51,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
+            android:orientation="vertical">
             android:paddingBottom="16dp">
 
         <LinearLayout
@@ -62,7 +62,7 @@
             android:layout_marginEnd="20dp"
             android:background="@drawable/bg_input"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
+            android:orientation="horizontal">
             android:paddingStart="16dp"
             android:paddingEnd="16dp">
 
@@ -92,7 +92,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/bg_banner"
-                android:orientation="vertical"
+                android:orientation="vertical">
                 android:padding="20dp">
 
                 <TextView
@@ -125,7 +125,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:gravity="center_vertical"
-                android:orientation="horizontal"
+                android:orientation="horizontal">
                 android:paddingStart="20dp"
                 android:paddingEnd="20dp">
 
@@ -190,7 +190,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:gravity="center_vertical"
-                android:orientation="horizontal"
+                android:orientation="horizontal">
                 android:paddingStart="20dp"
                 android:paddingEnd="20dp">
 
@@ -288,7 +288,7 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical"
+            android:orientation="vertical">
             android:selected="true">
 
             <View
@@ -315,8 +315,7 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical"
-            android:selected="false">
+            android:orientation="vertical">
 
             <View
                 android:layout_width="12dp"
@@ -342,8 +341,7 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical"
-            android:selected="false">
+            android:orientation="vertical">
 
             <View
                 android:layout_width="12dp"

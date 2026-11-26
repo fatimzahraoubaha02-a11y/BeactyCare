@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Projet : beautyCare - Application mobile de parapharmacie
  * Fichier : ProductDetailsActivity.java
  * Description : Écran de détail d'un produit avec bouton ajouter au panier

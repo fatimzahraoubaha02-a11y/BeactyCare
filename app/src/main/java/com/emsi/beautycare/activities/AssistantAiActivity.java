@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Projet : beautyCare - Application mobile de parapharmacie
  * Fichier : AssistantAiActivity.java
  * Description : Activité de l'assistant IA : affiche la conversation, envoie les messages, génère les réponses et propose des produits

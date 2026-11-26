@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Projet : BeautyCare - Application mobile de parapharmacie
  * Fichier : CartActivity.java
  * Description : Ecran du panier : articles, quantites, total, commande

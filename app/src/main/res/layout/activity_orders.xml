@@ -14,7 +14,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bc_cream"
-    android:orientation="vertical"
+    android:orientation="vertical">
     tools:context=".OrdersActivity">
 
     <FrameLayout
@@ -106,8 +106,7 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical"
-            android:selected="false">
+            android:orientation="vertical">
 
             <View
                 android:layout_width="12dp"
@@ -133,8 +132,7 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical"
-            android:selected="false">
+            android:orientation="vertical">
 
             <View
                 android:layout_width="12dp"
@@ -161,7 +159,7 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical"
+            android:orientation="vertical">
             android:selected="true">
 
             <View

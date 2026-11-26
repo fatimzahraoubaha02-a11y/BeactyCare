@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Projet : BeautyCare - Application mobile de parapharmacie
  * Fichier : OrdersActivity.java
  * Description : Ecran des commandes : historique via RecyclerView, filtre par statut

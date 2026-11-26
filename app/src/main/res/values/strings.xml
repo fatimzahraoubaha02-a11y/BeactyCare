@@ -26,6 +26,7 @@
     <string name="title_categories">Catégories</string>
     <string name="title_orders">Mes commandes</string>
     <string name="title_product_details">Détail produit</string>
+    <string name="title_products">Produits</string>
 
     <!-- Home -->
     <string name="home_greeting">Prenez soin de vous</string>
@@ -83,7 +84,7 @@
 
     <!-- Cart -->
     <string name="cart_hint">Votre panier</string>
-    <string name="cart_item_line">%s - %d DH</string>
+    <string name="cart_item_line">%1$s - %2$d DH</string>
     <string name="cart_total">Total : %d DH</string>
     <string name="cart_item_removed">Article retiré</string>
     <string name="cart_empty">Panier vide</string>
@@ -99,7 +100,7 @@
     <string name="order_subtotal">Sous-total</string>
     <string name="order_shipping">Livraison</string>
     <string name="order_total_label">Total</string>
-    <string name="order_line">Commande #%d - %d DH (%s)</string>
+    <string name="order_line">Commande #%1$d - %2$d DH (%3$s)</string>
     <string name="order_status_new">En cours</string>
     <string name="order_status_delivered">Livré</string>
 
@@ -125,4 +126,7 @@
     <string name="toast_password_mismatch">Les mots de passe ne correspondent pas</string>
     <string name="toast_added_fav">%s ajouté aux favoris</string>
     <string name="toast_shared">%s partagé</string>
+    <string name="popup_view_details">Voir les détails</string>
+    <string name="popup_add_fav">Ajouter aux favoris</string>
+    <string name="popup_share">Partager</string>
 </resources>

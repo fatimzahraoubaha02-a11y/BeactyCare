@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Projet : BeautyCare - Application mobile de parapharmacie
  * Fichier : ProfileActivity.java
  * Description : Écran du profil utilisateur : informations personnelles et menu d'options via ListView et ArrayAdapter

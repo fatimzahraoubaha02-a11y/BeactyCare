@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Projet : beautyCare - Application mobile de parapharmacie
  * Fichier : ProductsActivity.java
  * Description : Ecran catalogue : affiche les produits dans un RecyclerView avec recherche

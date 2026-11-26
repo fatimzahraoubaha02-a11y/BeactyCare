@@ -19,7 +19,7 @@
         android:layout_gravity="start"
         android:background="@drawable/bg_bubble_bot"
         android:gravity="center_vertical"
-        android:orientation="horizontal"
+        android:orientation="horizontal">
         android:paddingHorizontal="18dp"
         android:paddingVertical="16dp">
 
