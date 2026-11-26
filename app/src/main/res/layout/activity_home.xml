@@ -11,7 +11,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bc_background"
+     
     android:orientation="vertical">
 
     <com.google.android.material.appbar.MaterialToolbar
@@ -36,7 +36,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/home_greeting"
-                android:textColor="@color/bc_primary_dark"
+                 
                 android:textSize="26sp"
                 android:textStyle="bold" />
 
@@ -55,7 +55,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:text="@string/home_categories_label"
-                android:textColor="@color/bc_text"
+                 
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -74,7 +74,7 @@
                     android:background="@android:color/white"
                     android:gravity="center"
                     android:text="@string/category_face"
-                    android:textColor="@color/bc_primary_dark"
+                     
                     android:textStyle="bold" />
 
                 <TextView
@@ -86,7 +86,7 @@
                     android:background="@android:color/white"
                     android:gravity="center"
                     android:text="@string/category_hair"
-                    android:textColor="@color/bc_primary_dark"
+                     
                     android:textStyle="bold" />
 
                 <TextView
@@ -97,7 +97,7 @@
                     android:background="@android:color/white"
                     android:gravity="center"
                     android:text="@string/category_body"
-                    android:textColor="@color/bc_primary_dark"
+                     
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -110,7 +110,7 @@
                 android:gravity="center"
                 android:padding="12dp"
                 android:text="@string/btn_view_cart"
-                android:textColor="@color/bc_primary_dark"
+                 
                 android:textStyle="bold" />
 
             <EditText
@@ -152,7 +152,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:text="@string/home_popular_label"
-                android:textColor="@color/bc_text"
+                 
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -176,7 +176,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/product_cream_name"
-                        android:textColor="@color/bc_text"
+                         
                         android:textStyle="bold" />
 
                     <TextView
@@ -184,7 +184,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text="@string/product_cream_price"
-                        android:textColor="@color/bc_primary_dark" />
+                          />
                 </LinearLayout>
 
                 <LinearLayout
@@ -200,7 +200,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/product_hair_name"
-                        android:textColor="@color/bc_text"
+                         
                         android:textStyle="bold" />
 
                     <TextView
@@ -208,7 +208,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text="@string/product_hair_price"
-                        android:textColor="@color/bc_primary_dark" />
+                          />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
