@@ -12,7 +12,6 @@ package com.emsi.beautycare.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -30,12 +29,6 @@ public class LoginActivity extends AppCompatActivity {
         EditText etPassword = findViewById(R.id.etPassword);
         MaterialButton btnLogin = findViewById(R.id.btnLogin);
         TextView tvRegister = findViewById(R.id.tvRegister);
-        CheckBox cbRemember = findViewById(R.id.cbRemember);
-        cbRemember.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                Toast.makeText(this, R.string.toast_remembered, Toast.LENGTH_SHORT).show();
-            }
-        });
 
         btnLogin.setOnClickListener(v -> {
             if (etEmail.getText().toString().trim().isEmpty()
