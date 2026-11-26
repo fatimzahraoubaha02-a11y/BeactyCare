@@ -2,7 +2,7 @@
 <!--
  Projet : BeautyCare - Application mobile de parapharmacie
  Fichier : activity_categories.xml
- Description : Interface graphique de l'écran des catégories (Visage, Cheveux, Corps)
+ Description : Interface graphique de l'écran des catégories (liste des catégories)
  Responsable(s) :
  - Oubaha Fatima Zahra
  - Malak Bouras
@@ -33,36 +33,9 @@
         android:textSize="22sp"
         android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/catFace"
+    <ListView
+        android:id="@+id/listCategories"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:layout_marginTop="16dp"
-        android:background="@android:color/white"
-        android:gravity="center"
-        android:text="@string/category_face"
-        android:textColor="@color/bc_primary_dark"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/catHair"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:layout_marginTop="12dp"
-        android:background="@android:color/white"
-        android:gravity="center"
-        android:text="@string/category_hair"
-        android:textColor="@color/bc_primary_dark"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/catBody"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:layout_marginTop="12dp"
-        android:background="@android:color/white"
-        android:gravity="center"
-        android:text="@string/category_body"
-        android:textColor="@color/bc_primary_dark"
-        android:textStyle="bold" />
+        android:layout_height="match_parent"
+        android:layout_marginTop="16dp" />
 </LinearLayout>

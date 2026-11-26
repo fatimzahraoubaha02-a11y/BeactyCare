@@ -39,11 +39,14 @@ public class RegisterActivity extends AppCompatActivity {
             if (etName.getText().toString().trim().isEmpty()
                     || etEmail.getText().toString().trim().isEmpty()
                     || pass.isEmpty()) {
-                Toast.makeText(this, "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.toast_fill_fields, Toast.LENGTH_SHORT).show();
             } else if (!pass.equals(etConfirm.getText().toString())) {
-                Toast.makeText(this, "Les mots de passe ne correspondent pas", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.toast_password_mismatch, Toast.LENGTH_SHORT).show();
             } else {
-                startActivity(new Intent(this, HomeActivity.class));
+                Intent intent = new Intent(this, HomeActivity.class);
+                intent.putExtra("user_name", etName.getText().toString().trim());
+                intent.putExtra("user_email", etEmail.getText().toString().trim());
+                startActivity(intent);
                 finish();
             }
         });

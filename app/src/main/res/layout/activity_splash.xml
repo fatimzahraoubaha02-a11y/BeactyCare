@@ -20,7 +20,7 @@
         android:layout_height="110dp"
         android:background="@drawable/bg_logo"
         android:gravity="center"
-        android:text="BC"
+        android:text="@string/logo_monogram"
         android:textColor="@android:color/white"
         android:textSize="40sp"
         android:textStyle="bold" />
@@ -29,7 +29,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
-        android:text="BeautyCare"
+        android:text="@string/app_name"
         android:textColor="@color/bc_primary_dark"
         android:textSize="30sp"
         android:textStyle="bold" />
@@ -38,7 +38,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:text="Votre parapharmacie en poche"
+        android:text="@string/splash_tagline"
         android:textColor="@color/bc_gray"
         android:textSize="14sp" />
 </LinearLayout>

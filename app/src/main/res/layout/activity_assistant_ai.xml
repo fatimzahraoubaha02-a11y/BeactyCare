@@ -20,7 +20,7 @@
 
   <TextView android:layout_width="match_parent" android:layout_height="56dp"
     android:background="@color/bc_pink" android:gravity="center"
-    android:text="BeautyCare" android:textColor="@color/white"
+    android:text="@string/ai_brand" android:textColor="@color/white"
     android:textSize="20sp" android:textStyle="bold"/>
 
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -28,18 +28,18 @@
     android:orientation="horizontal" android:padding="14dp">
     <TextView android:layout_width="44dp" android:layout_height="44dp"
       android:background="@drawable/bg_send" android:gravity="center"
-      android:text="BC" android:textColor="@color/white" android:textStyle="bold"/>
+      android:text="@string/logo_monogram" android:textColor="@color/white" android:textStyle="bold"/>
     <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
       android:layout_marginStart="12dp" android:orientation="vertical">
       <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Assistant BeautyCare" android:textColor="@color/bc_purple"
+        android:text="@string/ai_agent_name" android:textColor="@color/bc_purple"
         android:textSize="17sp" android:textStyle="bold"/>
       <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:gravity="center_vertical" android:orientation="horizontal">
         <View android:layout_width="9dp" android:layout_height="9dp"
           android:background="@drawable/dot_online"/>
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-          android:layout_marginStart="6dp" android:text="Assistant IA · en ligne"
+          android:layout_marginStart="6dp" android:text="@string/ai_status"
           android:textColor="@color/bc_gray" android:textSize="13sp"/>
       </LinearLayout>
     </LinearLayout>
@@ -58,17 +58,17 @@
       <TextView android:id="@+id/chipOrder" android:layout_width="wrap_content"
         android:layout_height="wrap_content" android:background="@drawable/bg_chip"
         android:paddingHorizontal="14dp" android:paddingVertical="10dp"
-        android:text="Suivre ma commande" android:textColor="@color/bc_purple"
+        android:text="@string/ai_chips_order" android:textColor="@color/bc_purple"
         android:textStyle="bold"/>
       <TextView android:id="@+id/chipReturns" android:layout_width="wrap_content"
         android:layout_height="wrap_content" android:layout_marginStart="8dp"
         android:background="@drawable/bg_chip" android:paddingHorizontal="14dp"
-        android:paddingVertical="10dp" android:text="Retours"
+        android:paddingVertical="10dp" android:text="@string/ai_chips_returns"
         android:textColor="@color/bc_purple" android:textStyle="bold"/>
       <TextView android:id="@+id/chipAdvice" android:layout_width="wrap_content"
         android:layout_height="wrap_content" android:layout_marginStart="8dp"
         android:background="@drawable/bg_chip" android:paddingHorizontal="14dp"
-        android:paddingVertical="10dp" android:text="Conseil produit"
+        android:paddingVertical="10dp" android:text="@string/ai_chips_advice"
         android:textColor="@color/bc_purple" android:textStyle="bold"/>
     </LinearLayout>
   </HorizontalScrollView>
@@ -77,7 +77,7 @@
     android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
     <EditText android:id="@+id/editMessage" android:layout_width="0dp"
       android:layout_height="50dp" android:layout_weight="1"
-      android:background="@drawable/bg_input" android:hint="Écrivez votre message…"
+      android:background="@drawable/bg_input" android:hint="@string/ai_hint_message"
       android:imeOptions="actionSend" android:inputType="textCapSentences"
       android:maxLines="1" android:paddingHorizontal="20dp"
       android:textColor="@color/bc_purple" android:textColorHint="@color/bc_gray"
@@ -94,30 +94,30 @@
 
     <TextView android:id="@+id/navHome"
       android:layout_width="0dp" android:layout_height="wrap_content"
-      android:layout_weight="1" android:gravity="center" android:text="Accueil"
-      android:textColor="#BBA9CC" android:textSize="12sp"
+      android:layout_weight="1" android:gravity="center" android:text="@string/nav_home"
+      android:textColor="@color/bc_nav_inactive" android:textSize="12sp"
       android:drawableTop="@drawable/ic_home"
-      android:drawableTint="#BBA9CC" android:drawablePadding="4dp"/>
+      android:drawableTint="@color/bc_nav_inactive" android:drawablePadding="4dp"/>
 
     <TextView android:id="@+id/navFav"
       android:layout_width="0dp" android:layout_height="wrap_content"
-      android:layout_weight="1" android:gravity="center" android:text="Favoris"
-      android:textColor="#BBA9CC" android:textSize="12sp"
+      android:layout_weight="1" android:gravity="center" android:text="@string/nav_fav"
+      android:textColor="@color/bc_nav_inactive" android:textSize="12sp"
       android:drawableTop="@drawable/ic_heart"
-      android:drawableTint="#BBA9CC" android:drawablePadding="4dp"/>
+      android:drawableTint="@color/bc_nav_inactive" android:drawablePadding="4dp"/>
 
     <TextView android:id="@+id/navAssistance"
       android:layout_width="0dp" android:layout_height="wrap_content"
-      android:layout_weight="1" android:gravity="center" android:text="Assistance"
-      android:textColor="#B8507F" android:textSize="12sp" android:textStyle="bold"
+      android:layout_weight="1" android:gravity="center" android:text="@string/nav_assistance"
+      android:textColor="@color/bc_nav_active" android:textSize="12sp" android:textStyle="bold"
       android:drawableTop="@drawable/ic_chat"
-      android:drawableTint="#D88FAE" android:drawablePadding="4dp"/>
+      android:drawableTint="@color/bc_nav_assistant" android:drawablePadding="4dp"/>
 
     <TextView android:id="@+id/navProfile"
       android:layout_width="0dp" android:layout_height="wrap_content"
-      android:layout_weight="1" android:gravity="center" android:text="Profil"
-      android:textColor="#BBA9CC" android:textSize="12sp"
+      android:layout_weight="1" android:gravity="center" android:text="@string/nav_profile"
+      android:textColor="@color/bc_nav_inactive" android:textSize="12sp"
       android:drawableTop="@drawable/ic_person"
-      android:drawableTint="#BBA9CC" android:drawablePadding="4dp"/>
+      android:drawableTint="@color/bc_nav_inactive" android:drawablePadding="4dp"/>
   </LinearLayout>
 </LinearLayout>

@@ -24,7 +24,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Catalogue"
+            android:text="@string/title_products"
             android:textColor="@color/bc_primary_dark"
             android:textSize="26sp"
             android:textStyle="bold" />
@@ -36,7 +36,7 @@
             android:layout_marginStart="16dp"
             android:layout_weight="1"
             android:background="@android:color/white"
-            android:hint="Rechercher un produit..."
+            android:hint="@string/hint_search"
             android:inputType="text"
             android:paddingStart="16dp"
             android:paddingEnd="16dp" />

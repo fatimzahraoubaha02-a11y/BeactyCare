@@ -2,7 +2,7 @@
 <!--
  Projet : BeautyCare - Application mobile de parapharmacie
  Fichier : activity_profile.xml
- Description : Interface graphique de l'écran profil (informations et accès aux commandes)
+ Description : Interface graphique de l'écran profil (informations et menu d'options)
  Responsable(s) :
  - Oubaha Fatima Zahra
  - Malak Bouras
@@ -41,14 +41,9 @@
         android:textColor="@color/bc_gray"
         android:textSize="15sp" />
 
-    <TextView
-        android:id="@+id/tvOrders"
+    <ListView
+        android:id="@+id/listOptions"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:layout_marginTop="24dp"
-        android:background="@android:color/white"
-        android:gravity="center"
-        android:text="@string/profile_orders"
-        android:textColor="@color/bc_primary_dark"
-        android:textStyle="bold" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" />
 </LinearLayout>

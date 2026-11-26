@@ -76,8 +76,7 @@ public class AssistantAiActivity extends AppCompatActivity {
             }
             editMessage.setText(savedInstanceState.getString(KEY_DRAFT, ""));
         } else {
-            addMessage("Bonjour ! Je suis votre assistant beauté. Comment puis-je vous aider ?",
-                    Message.TYPE_BOT);
+            addMessage(getString(R.string.ai_greeting), Message.TYPE_BOT);
         }
 
         btnSend.setOnClickListener(v -> sendMessage(editMessage.getText().toString().trim()));
@@ -90,9 +89,9 @@ public class AssistantAiActivity extends AppCompatActivity {
             return false;
         });
 
-        setupChip(R.id.chipOrder, "Suivre ma commande");
-        setupChip(R.id.chipReturns, "Retours");
-        setupChip(R.id.chipAdvice, "Conseil produit");
+        setupChip(R.id.chipOrder, getString(R.string.ai_chips_order));
+        setupChip(R.id.chipReturns, getString(R.string.ai_chips_returns));
+        setupChip(R.id.chipAdvice, getString(R.string.ai_chips_advice));
 
         findViewById(R.id.navHome).setOnClickListener(v -> {
             // startActivity(new Intent(this, HomeActivity.class));
@@ -119,6 +118,10 @@ public class AssistantAiActivity extends AppCompatActivity {
         editMessage.setText("");
         handler.postDelayed(() -> {
             messages.add(new Message(getBotReply(text), Message.TYPE_BOT));
+            String product = suggestedProduct(text);
+            if (product != null) {
+                messages.add(new Message(product, Message.TYPE_PRODUCT));
+            }
             adapter.notifyDataSetChanged();
             recyclerMessages.scrollToPosition(messages.size() - 1);
         }, 800);
@@ -130,21 +133,33 @@ public class AssistantAiActivity extends AppCompatActivity {
         recyclerMessages.scrollToPosition(messages.size() - 1);
     }
 
+    // Produit conseillé au format "nom|description|prix" pour la carte produit
+    private String suggestedProduct(String input) {
+        String s = input.toLowerCase(Locale.ROOT);
+        if (s.contains("sèche") || s.contains("seche")
+                || s.contains("crème") || s.contains("creme")) {
+            return "Crème hydratante|Peau sèche|129";
+        } else if (s.contains("cheveux") || s.contains("shampo")) {
+            return "Shampooing doux|Tous types de cheveux|89";
+        }
+        return null;
+    }
+
     private String getBotReply(String input) {
         String s = input.toLowerCase(Locale.ROOT);
         if (s.contains("commande") || s.contains("livraison")) {
-            return "Votre commande est en préparation. Livraison sous 2 à 3 jours.";
+            return getString(R.string.ai_reply_order);
         } else if (s.contains("retour") || s.contains("rembours")) {
-            return "Vous pouvez retourner un produit sous 14 jours depuis Profil > Mes commandes.";
+            return getString(R.string.ai_reply_returns);
         } else if (s.contains("sèche") || s.contains("seche")
                 || s.contains("crème") || s.contains("creme")) {
-            return "Pour une peau sèche, je vous conseille la Crème hydratante (129 DH).";
+            return getString(R.string.ai_reply_cream);
         } else if (s.contains("cheveux") || s.contains("shampo")) {
-            return "Essayez notre Shampooing doux (89 DH), adapté à tous types de cheveux.";
+            return getString(R.string.ai_reply_shampoo);
         } else if (s.contains("conseil")) {
-            return "Dites-moi votre type de peau ou de cheveux et je vous recommande un produit.";
+            return getString(R.string.ai_reply_advice);
         }
-        return "Je n'ai pas bien compris. Pouvez-vous reformuler ?";
+        return getString(R.string.ai_reply_unknown);
     }
 
     // Sauvegarde la conversation et le brouillon avant recréation (rotation, etc.)

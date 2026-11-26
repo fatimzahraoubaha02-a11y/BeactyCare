@@ -33,6 +33,15 @@ public class HomeActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         toolbar.setTitle(R.string.title_home);
 
+        // Message de bienvenue avec le nom ou l'e-mail transmis par Login/Register
+        String userName = getIntent().getStringExtra("user_name");
+        String userEmail = getIntent().getStringExtra("user_email");
+        String who = userName != null ? userName : userEmail;
+        if (who != null) {
+            TextView tvGreeting = findViewById(R.id.tvGreeting);
+            tvGreeting.setText(getString(R.string.home_welcome, who));
+        }
+
         // Catégories -> écran des catégories
         TextView catFace = findViewById(R.id.catFace);
         TextView catHair = findViewById(R.id.catHair);
@@ -46,6 +55,16 @@ public class HomeActivity extends AppCompatActivity {
         // Assistant IA
         findViewById(R.id.btnAssistantAi).setOnClickListener(v ->
                 startActivity(new Intent(this, AssistantAiActivity.class)));
+
+        // Panier
+        findViewById(R.id.btnCart).setOnClickListener(v ->
+                startActivity(new Intent(this, CartActivity.class)));
+
+        // Cartes « Populaires » -> détail produit
+        openProduct(findViewById(R.id.cardCream),
+                "Crème hydratante", "Peau sèche", 129);
+        openProduct(findViewById(R.id.cardHair),
+                "Soin cheveux", "Shampooing doux", 89);
 
         // Barre du bas
         BottomNavigationView nav = findViewById(R.id.bottomNav);
@@ -95,5 +114,15 @@ public class HomeActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void openProduct(View card, String name, String desc, double price) {
+        card.setOnClickListener(v -> {
+            Intent i = new Intent(this, ProductDetailsActivity.class);
+            i.putExtra("name", name);
+            i.putExtra("description", desc);
+            i.putExtra("price", price);
+            startActivity(i);
+        });
     }
 }

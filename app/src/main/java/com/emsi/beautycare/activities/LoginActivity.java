@@ -33,10 +33,12 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin.setOnClickListener(v -> {
             if (etEmail.getText().toString().trim().isEmpty()
                     || etPassword.getText().toString().isEmpty()) {
-                Toast.makeText(this, "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.toast_fill_fields, Toast.LENGTH_SHORT).show();
                 return;
             }
-            startActivity(new Intent(this, HomeActivity.class));
+            Intent intent = new Intent(this, HomeActivity.class);
+            intent.putExtra("user_email", etEmail.getText().toString().trim());
+            startActivity(intent);
             finish();
         });
 

@@ -109,7 +109,7 @@
         android:layout_height="56dp"
         android:layout_marginTop="32dp"
         android:backgroundTint="@color/bc_primary"
-        android:text="Ajouter au panier"
+        android:text="@string/btn_add_cart"
         android:textColor="@android:color/white" />
 
     <com.google.android.material.button.MaterialButton
@@ -118,6 +118,6 @@
         android:layout_height="56dp"
         android:layout_marginTop="12dp"
         android:backgroundTint="@color/bc_gray"
-        android:text="Retour"
+        android:text="@string/btn_back"
         android:textColor="@android:color/white" />
 </LinearLayout>

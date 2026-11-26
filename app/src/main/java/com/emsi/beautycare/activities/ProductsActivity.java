@@ -40,6 +40,7 @@ public class ProductsActivity extends AppCompatActivity {
     private Spinner spSort;
     private EditText etSearch;
     private int sortPosition = 0;
+    private String categoryFilter;
 
     // Appelée à la création de l'activité : première fois ou après recréation (rotation, retour système...)
     @Override
@@ -48,10 +49,21 @@ public class ProductsActivity extends AppCompatActivity {
         Log.d(TAG, "ProductsActivity : onCreate()");
         setContentView(R.layout.activity_products);
 
-        allProducts.add(new Product("Crème hydratante", "Peau sèche", 129));
-        allProducts.add(new Product("Shampooing doux", "Tous types de cheveux", 89));
-        allProducts.add(new Product("Écran solaire SPF 50", "Protection solaire", 159));
-        allProducts.add(new Product("Gel nettoyant", "Nettoyage visage", 75));
+        // Catégorie éventuellement transmise par CategoriesActivity
+        categoryFilter = getIntent().getStringExtra("category");
+
+        allProducts.add(new Product("Crème hydratante", "Peau sèche", 129,
+                getString(R.string.category_face)));
+        allProducts.add(new Product("Gel nettoyant", "Nettoyage visage", 75,
+                getString(R.string.category_face)));
+        allProducts.add(new Product("Écran solaire SPF 50", "Protection solaire", 159,
+                getString(R.string.category_face)));
+        allProducts.add(new Product("Shampooing doux", "Tous types de cheveux", 89,
+                getString(R.string.category_hair)));
+        allProducts.add(new Product("Après-shampooing", "Brillance et nutrition", 95,
+                getString(R.string.category_hair)));
+        allProducts.add(new Product("Lait corps hydratant", "Hydratation 24h", 110,
+                getString(R.string.category_body)));
         displayedProducts.addAll(allProducts);
 
         RecyclerView rv = findViewById(R.id.recyclerProducts);
@@ -96,6 +108,9 @@ public class ProductsActivity extends AppCompatActivity {
             etSearch.setText(savedSearch);
             spSort.setSelection(sortPosition);
         }
+
+        // Applique le filtre catégorie + recherche + tri initiaux
+        applyFilterAndSort();
     }
 
     // Filtre la liste selon le texte de recherche puis applique le tri choisi
@@ -103,9 +118,11 @@ public class ProductsActivity extends AppCompatActivity {
         String query = etSearch.getText().toString().trim().toLowerCase(Locale.ROOT);
         displayedProducts.clear();
         for (Product p : allProducts) {
-            if (query.isEmpty()
+            boolean categoryOk = categoryFilter == null
+                    || categoryFilter.equals(p.getCategory());
+            if (categoryOk && (query.isEmpty()
                     || p.getName().toLowerCase(Locale.ROOT).contains(query)
-                    || p.getDescription().toLowerCase(Locale.ROOT).contains(query)) {
+                    || p.getDescription().toLowerCase(Locale.ROOT).contains(query))) {
                 displayedProducts.add(p);
             }
         }

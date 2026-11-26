@@ -1,5 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!--
- Projet : beautyCare - Application mobile de parapharmacie
+ Projet : BeautyCare - Application mobile de parapharmacie
  Fichier : strings.xml
  Description : Ressources textuelles de l'application (nom de l'application, titres des écrans, menus, dialogues)
  Responsable(s) :
@@ -9,6 +10,28 @@
 -->
 <resources>
     <string name="app_name">BeautyCare</string>
+    <string name="logo_monogram">BC</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">Votre parapharmacie en poche</string>
+
+    <!-- Login / Register -->
+    <string name="welcome_login">Bienvenue !</string>
+    <string name="welcome_register">Créer un compte</string>
+    <string name="hint_name">Nom complet</string>
+    <string name="hint_email">Adresse e-mail</string>
+    <string name="hint_password">Mot de passe</string>
+    <string name="hint_confirm_password">Confirmer le mot de passe</string>
+    <string name="btn_login">Se connecter</string>
+    <string name="btn_register">S\'inscrire</string>
+    <string name="link_register">Pas encore de compte ? S\'inscrire</string>
+    <string name="link_login">Déjà un compte ? Se connecter</string>
+    <string name="toast_fill_fields">Veuillez remplir tous les champs</string>
+    <string name="toast_password_mismatch">Les mots de passe ne correspondent pas</string>
+    <string name="remember_me">Se souvenir de moi</string>
+    <string name="toast_remembered">Identifiants mémorisés</string>
+    <string name="cd_send">Envoyer</string>
+    <string name="cd_product_image">Image produit</string>
 
     <!-- Titres des écrans -->
     <string name="title_home">Accueil</string>
@@ -20,15 +43,69 @@
     <string name="category_face">Visage</string>
     <string name="category_hair">Cheveux</string>
     <string name="category_body">Corps</string>
+    <string name="category_all">Tous</string>
+    <string-array name="categories_list">
+        <item>Visage</item>
+        <item>Cheveux</item>
+        <item>Corps</item>
+        <item>Tous</item>
+    </string-array>
+    <string name="display_mode_label">Mode d\'affichage</string>
+    <string name="mode_list">Liste</string>
+    <string name="mode_grid">Grille</string>
+    <string name="toast_display_mode">Affichage : %1$s</string>
     <string name="title_cart">Panier</string>
     <string name="cart_empty">Votre panier est vide</string>
-    <string name="cart_total">Total : 0 DH</string>
+    <string name="cart_total">Total : %1$d DH</string>
+    <string name="cart_item_line">%1$s — %2$d DH</string>
+    <string name="cart_item_removed">Article retiré du panier</string>
+    <string name="cart_hint">Cliquez sur un article pour le retirer</string>
+    <string name="btn_checkout">Passer la commande</string>
+    <string name="btn_clear_cart">Vider le panier</string>
+    <string name="toast_order_placed">Commande passée avec succès</string>
     <string name="title_orders">Commandes</string>
     <string name="orders_empty">Aucune commande pour le moment</string>
+    <string name="orders_hint">Cliquez sur une commande pour changer son statut</string>
+    <string name="order_status_new">En cours</string>
+    <string name="order_status_delivered">Livrée</string>
+    <string name="order_line">Commande #%1$d — %2$d DH — %3$s</string>
     <string name="title_profile">Profil</string>
     <string name="profile_name">Utilisateur BeautyCare</string>
     <string name="profile_email">utilisateur@beautycare.ma</string>
     <string name="profile_orders">Mes commandes</string>
+    <string name="profile_favorites">Mes favoris</string>
+    <string name="profile_logout">Se déconnecter</string>
+    <string name="favorites_empty">Aucun favori pour le moment</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Prenez soin de vous</string>
+    <string name="home_subtitle">Vos essentiels beauté au quotidien</string>
+    <string name="home_categories_label">Catégories</string>
+    <string name="btn_assistant_ai">Assistant IA</string>
+    <string name="btn_view_cart">Voir le panier</string>
+    <string name="home_popular_label">Populaires</string>
+    <string name="home_welcome">Bonjour, %1$s</string>
+    <string name="product_cream_name">Crème hydratante</string>
+    <string name="product_hair_name">Soin cheveux</string>
+    <string name="product_cream_desc">Peau sèche</string>
+    <string name="product_hair_desc">Tous types de cheveux</string>
+    <string name="product_cream_price">129 DH</string>
+    <string name="product_hair_price">89 DH</string>
+    <string name="home_promo_badge">PROMO</string>
+    <string name="home_promo_text">-20 % sur les crèmes hydratantes cette semaine</string>
+    <string name="hint_search">Rechercher un produit...</string>
+
+    <!-- Tri du catalogue -->
+    <string name="sort_default">Trier par...</string>
+    <string name="sort_price_asc">Prix croissant</string>
+    <string name="sort_price_desc">Prix décroissant</string>
+    <string name="sort_name_az">Nom (A-Z)</string>
+    <string-array name="sort_options">
+        <item>Trier par...</item>
+        <item>Prix croissant</item>
+        <item>Prix décroissant</item>
+        <item>Nom (A-Z)</item>
+    </string-array>
 
     <!-- Menu options -->
     <string name="menu_refresh">Actualiser</string>
@@ -47,6 +124,12 @@
     <string name="yes">Oui</string>
     <string name="no">Non</string>
 
+    <!-- Navigation -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_fav">Favoris</string>
+    <string name="nav_assistance">Assistance</string>
+    <string name="nav_profile">Profil</string>
+
     <!-- PopupMenu produit -->
     <string name="more_options">Plus d\'options</string>
     <string name="popup_view_details">Voir détails</string>
@@ -61,11 +144,31 @@
     <string name="pick_time">Choisir l\'heure</string>
     <string name="delivery_format">Livraison : %1$s à %2$s</string>
     <string name="delivery_date_only">Livraison : %1$s</string>
+    <string name="availability_label">Disponibilité</string>
+    <string name="availability_in_stock">En stock</string>
 
     <!-- Ajout au panier -->
     <string name="confirm_add_cart_title">Ajouter au panier</string>
     <string name="confirm_add_cart_message">Ajouter %1$s au panier ?</string>
     <string name="added_to_cart">Produit ajouté au panier</string>
+    <string name="btn_add_cart">Ajouter au panier</string>
+    <string name="btn_back">Retour</string>
     <string name="confirm">Confirmer</string>
     <string name="cancel">Annuler</string>
+
+    <!-- Assistant IA -->
+    <string name="ai_brand">BeautyCare</string>
+    <string name="ai_agent_name">Assistant BeautyCare</string>
+    <string name="ai_status">Assistant IA · en ligne</string>
+    <string name="ai_hint_message">Écrivez votre message…</string>
+    <string name="ai_chips_order">Suivre ma commande</string>
+    <string name="ai_chips_returns">Retours</string>
+    <string name="ai_chips_advice">Conseil produit</string>
+    <string name="ai_greeting">Bonjour ! Je suis votre assistant beauté. Comment puis-je vous aider ?</string>
+    <string name="ai_reply_order">Votre commande est en préparation. Livraison sous 2 à 3 jours.</string>
+    <string name="ai_reply_returns">Vous pouvez retourner un produit sous 14 jours depuis Profil > Mes commandes.</string>
+    <string name="ai_reply_cream">Pour une peau sèche, je vous conseille la Crème hydratante (129 DH).</string>
+    <string name="ai_reply_shampoo">Essayez notre Shampooing doux (89 DH), adapté à tous types de cheveux.</string>
+    <string name="ai_reply_advice">Dites-moi votre type de peau ou de cheveux et je vous recommande un produit.</string>
+    <string name="ai_reply_unknown">Je n\'ai pas bien compris. Pouvez-vous reformuler ?</string>
 </resources>

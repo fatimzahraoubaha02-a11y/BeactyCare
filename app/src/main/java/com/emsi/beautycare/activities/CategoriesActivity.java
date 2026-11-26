@@ -1,7 +1,7 @@
 /*
  * Projet : BeautyCare - Application mobile de parapharmacie
  * Fichier : CategoriesActivity.java
- * Description : Écran des catégories de produits avec accès au catalogue
+ * Description : Écran des catégories de produits : liste affichée via ListView et ArrayAdapter, ouvre le catalogue filtré
  * Responsable(s) :
  * - Oubaha Fatima Zahra
  * - Malak Bouras
@@ -12,12 +12,20 @@ package com.emsi.beautycare.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.TextView;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
 import androidx.appcompat.app.AppCompatActivity;
 import com.emsi.beautycare.R;
 import com.google.android.material.appbar.MaterialToolbar;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class CategoriesActivity extends AppCompatActivity {
+
+    private final List<String> categories = new ArrayList<>();
+    private ArrayAdapter<String> adapter;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -28,16 +36,21 @@ public class CategoriesActivity extends AppCompatActivity {
         toolbar.setTitle(R.string.title_categories);
         toolbar.setNavigationOnClickListener(v -> finish());
 
-        TextView catFace = findViewById(R.id.catFace);
-        TextView catHair = findViewById(R.id.catHair);
-        TextView catBody = findViewById(R.id.catBody);
+        categories.addAll(Arrays.asList(
+                getString(R.string.category_face),
+                getString(R.string.category_hair),
+                getString(R.string.category_body)));
 
-        catFace.setOnClickListener(v -> openProducts());
-        catHair.setOnClickListener(v -> openProducts());
-        catBody.setOnClickListener(v -> openProducts());
-    }
+        ListView listCategories = findViewById(R.id.listCategories);
+        adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_list_item_1, categories);
+        listCategories.setAdapter(adapter);
 
-    private void openProducts() {
-        startActivity(new Intent(this, ProductsActivity.class));
+        listCategories.setOnItemClickListener((parent, view, position, id) -> {
+            String category = categories.get(position);
+            Intent intent = new Intent(this, ProductsActivity.class);
+            intent.putExtra("category", category);
+            startActivity(intent);
+        });
     }
 }

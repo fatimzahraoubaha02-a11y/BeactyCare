@@ -27,7 +27,7 @@
             android:layout_marginTop="40dp"
             android:background="@drawable/bg_logo"
             android:gravity="center"
-            android:text="BC"
+            android:text="@string/logo_monogram"
             android:textColor="@android:color/white"
             android:textSize="28sp"
             android:textStyle="bold" />
@@ -36,7 +36,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="Créer un compte"
+            android:text="@string/welcome_register"
             android:textColor="@color/bc_text"
             android:textSize="26sp"
             android:textStyle="bold" />
@@ -47,7 +47,7 @@
             android:layout_height="52dp"
             android:layout_marginTop="28dp"
             android:background="@android:color/white"
-            android:hint="Nom complet"
+            android:hint="@string/hint_name"
             android:inputType="textPersonName"
             android:paddingStart="16dp"
             android:paddingEnd="16dp" />
@@ -58,7 +58,7 @@
             android:layout_height="52dp"
             android:layout_marginTop="14dp"
             android:background="@android:color/white"
-            android:hint="Adresse e-mail"
+            android:hint="@string/hint_email"
             android:inputType="textEmailAddress"
             android:paddingStart="16dp"
             android:paddingEnd="16dp" />
@@ -69,7 +69,7 @@
             android:layout_height="52dp"
             android:layout_marginTop="14dp"
             android:background="@android:color/white"
-            android:hint="Mot de passe"
+            android:hint="@string/hint_password"
             android:inputType="textPassword"
             android:paddingStart="16dp"
             android:paddingEnd="16dp" />
@@ -80,7 +80,7 @@
             android:layout_height="52dp"
             android:layout_marginTop="14dp"
             android:background="@android:color/white"
-            android:hint="Confirmer le mot de passe"
+            android:hint="@string/hint_confirm_password"
             android:inputType="textPassword"
             android:paddingStart="16dp"
             android:paddingEnd="16dp" />
@@ -91,7 +91,7 @@
             android:layout_height="56dp"
             android:layout_marginTop="24dp"
             android:backgroundTint="@color/bc_primary"
-            android:text="S'inscrire"
+            android:text="@string/btn_register"
             android:textColor="@android:color/white" />
 
         <TextView
@@ -100,7 +100,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:padding="8dp"
-            android:text="Déjà un compte ? Se connecter"
+            android:text="@string/link_login"
             android:textColor="@color/bc_primary_dark"
             android:textStyle="bold" />
     </LinearLayout>

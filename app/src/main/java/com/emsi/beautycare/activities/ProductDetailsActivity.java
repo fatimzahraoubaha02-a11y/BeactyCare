@@ -12,6 +12,7 @@ package com.emsi.beautycare.activities;
 
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -27,6 +28,7 @@ public class ProductDetailsActivity extends AppCompatActivity {
     private TextView tvDelivery;
     private String deliveryDate;
     private String deliveryTime;
+    private double productPrice;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +38,7 @@ public class ProductDetailsActivity extends AppCompatActivity {
         String name = getIntent().getStringExtra("name");
         String desc = getIntent().getStringExtra("description");
         double price = getIntent().getDoubleExtra("price", 0);
+        productPrice = price;
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -101,8 +104,13 @@ public class ProductDetailsActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.confirm_add_cart_title)
                 .setMessage(message)
-                .setPositiveButton(R.string.confirm, (dialog, which) ->
-                        Toast.makeText(this, R.string.added_to_cart, Toast.LENGTH_SHORT).show())
+                .setPositiveButton(R.string.confirm, (dialog, which) -> {
+                    Toast.makeText(this, R.string.added_to_cart, Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(this, CartActivity.class);
+                    intent.putExtra("product_name", name);
+                    intent.putExtra("product_price", productPrice);
+                    startActivity(intent);
+                })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
     }
