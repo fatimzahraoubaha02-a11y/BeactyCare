@@ -89,7 +89,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:backgroundTint="@color/bc_pink"
+            android:backgroundTint="@color/bc_primary"
             android:text="@string/pick_time"
             android:textColor="@android:color/white" />
     </LinearLayout>

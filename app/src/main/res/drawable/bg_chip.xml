@@ -10,6 +10,6 @@
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="@color/bc_lilac" />
+    <solid android:color="@color/bc_background" />
     <corners android:radius="18dp" />
 </shape>

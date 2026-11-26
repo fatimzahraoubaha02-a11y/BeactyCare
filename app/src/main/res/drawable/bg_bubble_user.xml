@@ -9,7 +9,7 @@
  - Hiba El Khatabi
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="@color/bc_purple" />
+    <solid android:color="@color/bc_primary_dark" />
     <corners
         android:topLeftRadius="18dp"
         android:topRightRadius="18dp"
