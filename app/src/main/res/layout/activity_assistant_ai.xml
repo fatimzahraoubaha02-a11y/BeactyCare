@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : beautyCare - Application mobile de parapharmacie
+ Fichier : activity_assistant_ai.xml
+ Description : Interface graphique de l'assistant IA (conversation, suggestions, saisie et barre de navigation)
+ Responsable(s) :
+ - Oubaha Fatima Zahra
+ - Malak Bouras
+ - Hiba El Khatabi
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="match_parent" android:layout_height="match_parent"
+  android:orientation="vertical" android:background="@color/bc_cream">
+
+  <com.google.android.material.appbar.MaterialToolbar
+    android:id="@+id/toolbar"
+    android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+    android:background="@color/white"/>
+
+  <TextView android:layout_width="match_parent" android:layout_height="56dp"
+    android:background="@color/bc_pink" android:gravity="center"
+    android:text="BeautyCare" android:textColor="@color/white"
+    android:textSize="20sp" android:textStyle="bold"/>
+
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@color/white" android:gravity="center_vertical"
+    android:orientation="horizontal" android:padding="14dp">
+    <TextView android:layout_width="44dp" android:layout_height="44dp"
+      android:background="@drawable/bg_send" android:gravity="center"
+      android:text="BC" android:textColor="@color/white" android:textStyle="bold"/>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:layout_marginStart="12dp" android:orientation="vertical">
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Assistant BeautyCare" android:textColor="@color/bc_purple"
+        android:textSize="17sp" android:textStyle="bold"/>
+      <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal">
+        <View android:layout_width="9dp" android:layout_height="9dp"
+          android:background="@drawable/dot_online"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:layout_marginStart="6dp" android:text="Assistant IA · en ligne"
+          android:textColor="@color/bc_gray" android:textSize="13sp"/>
+      </LinearLayout>
+    </LinearLayout>
+  </LinearLayout>
+
+  <androidx.recyclerview.widget.RecyclerView
+    android:id="@+id/recyclerMessages"
+    android:layout_width="match_parent" android:layout_height="0dp"
+    android:layout_weight="1" android:clipToPadding="false" android:padding="12dp"
+    tools:listitem="@layout/item_message_bot"/>
+
+  <HorizontalScrollView android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:scrollbars="none">
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:orientation="horizontal" android:paddingHorizontal="12dp">
+      <TextView android:id="@+id/chipOrder" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:background="@drawable/bg_chip"
+        android:paddingHorizontal="14dp" android:paddingVertical="10dp"
+        android:text="Suivre ma commande" android:textColor="@color/bc_purple"
+        android:textStyle="bold"/>
+      <TextView android:id="@+id/chipReturns" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginStart="8dp"
+        android:background="@drawable/bg_chip" android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp" android:text="Retours"
+        android:textColor="@color/bc_purple" android:textStyle="bold"/>
+      <TextView android:id="@+id/chipAdvice" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginStart="8dp"
+        android:background="@drawable/bg_chip" android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp" android:text="Conseil produit"
+        android:textColor="@color/bc_purple" android:textStyle="bold"/>
+    </LinearLayout>
+  </HorizontalScrollView>
+
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
+    <EditText android:id="@+id/editMessage" android:layout_width="0dp"
+      android:layout_height="50dp" android:layout_weight="1"
+      android:background="@drawable/bg_input" android:hint="Écrivez votre message…"
+      android:imeOptions="actionSend" android:inputType="textCapSentences"
+      android:maxLines="1" android:paddingHorizontal="20dp"
+      android:textColor="@color/bc_purple" android:textColorHint="@color/bc_gray"
+      android:textSize="15sp"/>
+    <ImageButton android:id="@+id/btnSend" android:layout_width="50dp"
+      android:layout_height="50dp" android:layout_marginStart="10dp"
+      android:background="@drawable/bg_send" android:contentDescription="Envoyer"
+      android:src="@drawable/ic_send"/>
+  </LinearLayout>
+
+  <LinearLayout android:layout_width="match_parent" android:layout_height="64dp"
+    android:background="@color/white" android:gravity="center"
+    android:orientation="horizontal">
+
+    <TextView android:id="@+id/navHome"
+      android:layout_width="0dp" android:layout_height="wrap_content"
+      android:layout_weight="1" android:gravity="center" android:text="Accueil"
+      android:textColor="#BBA9CC" android:textSize="12sp"
+      android:drawableTop="@drawable/ic_home"
+      android:drawableTint="#BBA9CC" android:drawablePadding="4dp"/>
+
+    <TextView android:id="@+id/navFav"
+      android:layout_width="0dp" android:layout_height="wrap_content"
+      android:layout_weight="1" android:gravity="center" android:text="Favoris"
+      android:textColor="#BBA9CC" android:textSize="12sp"
+      android:drawableTop="@drawable/ic_heart"
+      android:drawableTint="#BBA9CC" android:drawablePadding="4dp"/>
+
+    <TextView android:id="@+id/navAssistance"
+      android:layout_width="0dp" android:layout_height="wrap_content"
+      android:layout_weight="1" android:gravity="center" android:text="Assistance"
+      android:textColor="#B8507F" android:textSize="12sp" android:textStyle="bold"
+      android:drawableTop="@drawable/ic_chat"
+      android:drawableTint="#D88FAE" android:drawablePadding="4dp"/>
+
+    <TextView android:id="@+id/navProfile"
+      android:layout_width="0dp" android:layout_height="wrap_content"
+      android:layout_weight="1" android:gravity="center" android:text="Profil"
+      android:textColor="#BBA9CC" android:textSize="12sp"
+      android:drawableTop="@drawable/ic_person"
+      android:drawableTint="#BBA9CC" android:drawablePadding="4dp"/>
+  </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : beautyCare - Application mobile de parapharmacie
+ Fichier : colors.xml
+ Description : Palette de couleurs de l'application BeautyCare
+ Responsable(s) :
+ - Oubaha Fatima Zahra
+ - Malak Bouras
+ - Hiba El Khatabi
+-->
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="bc_primary">#E75480</color>
+    <color name="bc_primary_dark">#C2185B</color>
+    <color name="bc_background">#FFF5F8</color>
+    <color name="bc_text">#3A2A30</color>
+
+    <color name="bc_purple">#35204A</color>
+    <color name="bc_pink">#C9759B</color>
+    <color name="bc_cream">#FBF5F0</color>
+    <color name="bc_lilac">#F1E6EE</color>
+    <color name="bc_border">#EBDDE6</color>
+    <color name="bc_gray">#6B5A78</color>
+</resources>

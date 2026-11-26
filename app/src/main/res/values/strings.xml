@@ -1,0 +1,71 @@
+<!--
+ Projet : beautyCare - Application mobile de parapharmacie
+ Fichier : strings.xml
+ Description : Ressources textuelles de l'application (nom de l'application, titres des écrans, menus, dialogues)
+ Responsable(s) :
+ - Oubaha Fatima Zahra
+ - Malak Bouras
+ - Hiba El Khatabi
+-->
+<resources>
+    <string name="app_name">BeautyCare</string>
+
+    <!-- Titres des écrans -->
+    <string name="title_home">Accueil</string>
+    <string name="title_products">Catalogue</string>
+    <string name="title_product_details">Détail produit</string>
+    <string name="title_assistant_ai">Assistant IA</string>
+    <string name="title_categories">Catégories</string>
+    <string name="categories_title">Choisissez une catégorie</string>
+    <string name="category_face">Visage</string>
+    <string name="category_hair">Cheveux</string>
+    <string name="category_body">Corps</string>
+    <string name="title_cart">Panier</string>
+    <string name="cart_empty">Votre panier est vide</string>
+    <string name="cart_total">Total : 0 DH</string>
+    <string name="title_orders">Commandes</string>
+    <string name="orders_empty">Aucune commande pour le moment</string>
+    <string name="title_profile">Profil</string>
+    <string name="profile_name">Utilisateur BeautyCare</string>
+    <string name="profile_email">utilisateur@beautycare.ma</string>
+    <string name="profile_orders">Mes commandes</string>
+
+    <!-- Menu options -->
+    <string name="menu_refresh">Actualiser</string>
+    <string name="menu_about">À propos</string>
+    <string name="menu_logout">Déconnexion</string>
+    <string name="toast_refreshed">Écran actualisé</string>
+
+    <!-- Boîte de dialogue À propos -->
+    <string name="about_title">À propos</string>
+    <string name="about_message">BeautyCare – Application mobile de parapharmacie.\nVersion 1.0\nÉquipe : Oubaha Fatima Zahra, Malak Bouras, Hiba El Khatabi</string>
+    <string name="about_ok">OK</string>
+
+    <!-- Boîte de dialogue Déconnexion -->
+    <string name="logout_title">Déconnexion</string>
+    <string name="logout_message">Voulez-vous vraiment vous déconnecter ?</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
+
+    <!-- PopupMenu produit -->
+    <string name="more_options">Plus d\'options</string>
+    <string name="popup_view_details">Voir détails</string>
+    <string name="popup_add_fav">Ajouter aux favoris</string>
+    <string name="popup_share">Partager</string>
+    <string name="toast_added_fav">Ajout de %1$s aux favoris</string>
+    <string name="toast_shared">Partage de %1$s</string>
+
+    <!-- Livraison souhaitée -->
+    <string name="delivery_label">Livraison souhaitée</string>
+    <string name="pick_date">Choisir la date</string>
+    <string name="pick_time">Choisir l\'heure</string>
+    <string name="delivery_format">Livraison : %1$s à %2$s</string>
+    <string name="delivery_date_only">Livraison : %1$s</string>
+
+    <!-- Ajout au panier -->
+    <string name="confirm_add_cart_title">Ajouter au panier</string>
+    <string name="confirm_add_cart_message">Ajouter %1$s au panier ?</string>
+    <string name="added_to_cart">Produit ajouté au panier</string>
+    <string name="confirm">Confirmer</string>
+    <string name="cancel">Annuler</string>
+</resources>

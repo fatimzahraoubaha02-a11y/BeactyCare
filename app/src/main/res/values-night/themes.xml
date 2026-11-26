@@ -1,0 +1,15 @@
+<!--
+ Projet : beautyCare - Application mobile de parapharmacie
+ Fichier : themes.xml
+ Description : Définition du thème de l'application BeautyCare pour le mode sombre
+ Responsable(s) :
+ - Oubaha Fatima Zahra
+ - Malak Bouras
+ - Hiba El Khatabi
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.BeautyCare" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    </style>
+
+    <style name="Theme.BeautyCare" parent="Base.Theme.BeautyCare" />
+</resources>

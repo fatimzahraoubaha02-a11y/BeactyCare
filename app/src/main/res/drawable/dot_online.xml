@@ -1,0 +1,13 @@
+<!--
+ Projet : beautyCare - Application mobile de parapharmacie
+ Fichier : dot_online.xml
+ Description : Petit point vert indiquant que l'assistant IA est en ligne
+ Responsable(s) :
+ - Oubaha Fatima Zahra
+ - Malak Bouras
+ - Hiba El Khatabi
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+  <solid android:color="#4CAF6A"/>
+  <size android:width="9dp" android:height="9dp"/>
+</shape>
