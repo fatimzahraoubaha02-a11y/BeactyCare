@@ -14,7 +14,7 @@
     android:layout_height="wrap_content"
     android:layout_margin="6dp"
     android:background="@drawable/bg_card"
-    android:orientation="vertical">
+    android:orientation="vertical"
     android:padding="12dp">
 
     <ImageView

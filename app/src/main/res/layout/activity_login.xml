@@ -14,7 +14,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bc_cream"
-    android:orientation="vertical">
+    android:orientation="vertical"
     tools:context=".LoginActivity">
 
     <FrameLayout
@@ -41,8 +41,10 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-            android:padding="20dp">
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="100dp">
 
             <TextView
                 style="@style/BC.Heading"
@@ -64,7 +66,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:orientation="vertical">
+                android:orientation="vertical"
                 android:padding="20dp">
         <TextView
             style="@style/BC.Title"

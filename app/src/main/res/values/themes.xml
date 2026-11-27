@@ -36,7 +36,7 @@
     </style>
     <style name="BC.Title" parent="BC">
         <item name="android:textColor">@color/bc_purple</item>
-        <item name="android:textSize">17sp</item>
+        <item name="android:textSize">14sp</item>
         <item name="android:textStyle">bold</item>
     </style>
     <style name="BC.Body" parent="BC">
@@ -57,21 +57,21 @@
     <!-- Boutons -->
     <style name="BC.Button" parent="BC">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_height">46dp</item>
         <item name="android:background">@drawable/bg_button_primary</item>
         <item name="android:textColor">@color/bc_white</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:stateListAnimator">@null</item>
     </style>
     <style name="BC.Button.Small" parent="BC.Button">
         <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_height">38dp</item>
         <item name="android:minWidth">0dp</item>
-        <item name="android:paddingStart">24dp</item>
-        <item name="android:paddingEnd">24dp</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:textSize">14sp</item>
     </style>
     <style name="BC.Button.Outline" parent="BC.Button">
         <item name="android:background">@drawable/bg_button_outline</item>
@@ -81,13 +81,13 @@
     <!-- Champs, chips, cartes -->
     <style name="BC.Input" parent="BC">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_height">46dp</item>
         <item name="android:background">@drawable/bg_input</item>
-        <item name="android:paddingStart">20dp</item>
-        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
         <item name="android:textColor">@color/bc_purple</item>
         <item name="android:textColorHint">@color/bc_muted</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">14sp</item>
         <item name="android:singleLine">true</item>
     </style>
     <style name="BC.Chip" parent="BC">

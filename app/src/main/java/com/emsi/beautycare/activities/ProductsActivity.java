@@ -84,12 +84,16 @@ public class ProductsActivity extends AppCompatActivity {
 
         applyFilter();
 
-        // Barre de navigation — 4 onglets (Accueil actif)
+        // Barre de navigation — 4 onglets
         findViewById(R.id.nav_home).setOnClickListener(v -> {
             startActivity(new Intent(this, HomeActivity.class));
             finish();
         });
         findViewById(R.id.nav_fav).setOnClickListener(v -> { /* deja sur cette page */ });
+        findViewById(R.id.nav_assistance).setOnClickListener(v -> {
+            startActivity(new Intent(this, AssistantAiActivity.class));
+            finish();
+        });
         findViewById(R.id.nav_profile).setOnClickListener(v -> {
             startActivity(new Intent(this, ProfileActivity.class));
             finish();

@@ -53,6 +53,10 @@ public class OrdersActivity extends AppCompatActivity {
             startActivity(new Intent(this, ProductsActivity.class));
             finish();
         });
+        findViewById(R.id.nav_assistance).setOnClickListener(v -> {
+            startActivity(new Intent(this, AssistantAiActivity.class));
+            finish();
+        });
         findViewById(R.id.nav_profile).setOnClickListener(v -> {
             startActivity(new Intent(this, ProfileActivity.class));
             finish();

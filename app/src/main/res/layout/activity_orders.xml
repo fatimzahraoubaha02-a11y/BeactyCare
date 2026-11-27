@@ -14,7 +14,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bc_cream"
-    android:orientation="vertical">
+    android:orientation="vertical"
     tools:context=".OrdersActivity">
 
     <FrameLayout
@@ -124,6 +124,7 @@
                 android:textSize="14sp"
                 android:textStyle="normal" />
         </LinearLayout>
+
         <LinearLayout
             android:id="@+id/nav_fav"
             android:layout_width="0dp"
@@ -152,6 +153,33 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/nav_assistance"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:background="@drawable/bg_nav_dot"
+                android:duplicateParentState="true" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:duplicateParentState="true"
+                android:text="Assistance"
+                android:textColor="@color/nav_text"
+                android:textSize="14sp"
+                android:textStyle="normal" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/nav_profile"
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -160,7 +188,6 @@
             android:focusable="true"
             android:gravity="center"
             android:orientation="vertical">
-            android:selected="true">
 
             <View
                 android:layout_width="12dp"
