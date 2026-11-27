@@ -235,9 +235,10 @@
             android:orientation="vertical">
 
             <View
-                android:layout_width="12dp"
-                android:layout_height="12dp"
-                android:background="@drawable/bg_nav_dot"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:background="@drawable/ic_home"
+                android:backgroundTint="@color/nav_icon"
                 android:duplicateParentState="true" />
 
             <TextView
@@ -262,9 +263,10 @@
             android:orientation="vertical">
 
             <View
-                android:layout_width="12dp"
-                android:layout_height="12dp"
-                android:background="@drawable/bg_nav_dot"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:background="@drawable/ic_heart"
+                android:backgroundTint="@color/nav_icon"
                 android:duplicateParentState="true" />
 
             <TextView
@@ -289,9 +291,10 @@
             android:orientation="vertical">
 
             <View
-                android:layout_width="12dp"
-                android:layout_height="12dp"
-                android:background="@drawable/bg_nav_dot"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:background="@drawable/ic_chat"
+                android:backgroundTint="@color/nav_icon"
                 android:duplicateParentState="true" />
 
             <TextView
@@ -316,9 +319,10 @@
             android:orientation="vertical">
 
             <View
-                android:layout_width="12dp"
-                android:layout_height="12dp"
-                android:background="@drawable/bg_nav_dot"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:background="@drawable/ic_person"
+                android:backgroundTint="@color/nav_icon"
                 android:duplicateParentState="true" />
 
             <TextView

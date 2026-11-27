@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : beautyCare - Application mobile de parapharmacie
+ Fichier : nav_icon.xml
+ Description : Couleurs des icônes de la barre de navigation (actif / inactif)
+ Responsable(s) :
+ - Oubaha Fatima Zahra
+ - Malak Bouras
+ - Hiba El Khatabi
+-->
+
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:color="@color/bc_accent" />
+    <item android:color="@color/bc_primary_dark" />
+</selector>
