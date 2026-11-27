@@ -61,6 +61,7 @@ public class ProfileActivity extends AppCompatActivity {
                         .show());
 
         // Barre de navigation — 4 onglets (Profil actif)
+        findViewById(R.id.nav_profile).setSelected(true);
         findViewById(R.id.nav_home).setOnClickListener(v -> {
             startActivity(new Intent(this, HomeActivity.class));
             finish();

@@ -89,7 +89,8 @@ public class AssistantAiActivity extends AppCompatActivity {
         setupChip(R.id.chipReturns, getString(R.string.ai_chips_returns));
         setupChip(R.id.chipAdvice, getString(R.string.ai_chips_advice));
 
-        // Barre de navigation
+        // Barre de navigation (Assistance active)
+        findViewById(R.id.nav_assistance).setSelected(true);
         findViewById(R.id.nav_home).setOnClickListener(v -> {
             startActivity(new Intent(this, HomeActivity.class));
             finish();

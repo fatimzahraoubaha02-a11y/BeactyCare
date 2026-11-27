@@ -84,7 +84,8 @@ public class ProductsActivity extends AppCompatActivity {
 
         applyFilter();
 
-        // Barre de navigation — 4 onglets
+        // Barre de navigation — 4 onglets (Favoris actif)
+        findViewById(R.id.nav_fav).setSelected(true);
         findViewById(R.id.nav_home).setOnClickListener(v -> {
             startActivity(new Intent(this, HomeActivity.class));
             finish();

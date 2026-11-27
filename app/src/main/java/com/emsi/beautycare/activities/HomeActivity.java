@@ -58,6 +58,7 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(new Intent(this, AssistantAiActivity.class)));
 
         // Barre de navigation — 4 onglets (Accueil actif)
+        findViewById(R.id.nav_home).setSelected(true);
         findViewById(R.id.nav_home).setOnClickListener(v -> { /* deja sur cette page */ });
         findViewById(R.id.nav_fav).setOnClickListener(v -> {
             startActivity(new Intent(this, ProductsActivity.class));
